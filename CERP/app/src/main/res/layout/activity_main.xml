@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Razx Mobile RP home: animated city, logo + quick buttons on the left, account + music top-left,
+     settings top-right, live server card + big PLAY bottom-right, rotating tips bottom-left -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF07070C">
+
+    <com.razxmobile.launcher.util.RazxBackgroundView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <View
+        android:layout_width="600dp"
+        android:layout_height="match_parent"
+        android:background="@drawable/razx_scrim_left" />
+
+    <!-- top-left: music + account -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="22dp"
+        android:layout_marginTop="18dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.razxmobile.launcher.util.RazxMusicButton
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/razx_icon_btn"
+            android:padding="11dp" />
+
+        <LinearLayout
+            android:id="@+id/em_main_account"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/razx_chip"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_razx_logo" />
+
+            <TextView
+                android:id="@+id/em_main_account_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/roboto_medium"
+                android:maxWidth="340dp"
+                android:maxLines="1"
+                android:text="player@mail.com"
+                android:textColor="#FFF4F2F7"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- top-right: settings -->
+    <Button
+        android:id="@+id/em_main_settings"
+        android:layout_width="wrap_content"
+        android:layout_height="46dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="22dp"
+        android:background="@drawable/razx_icon_btn"
+        android:drawableStart="@drawable/em_ic_settings"
+        android:drawablePadding="10dp"
+        android:drawableTint="#FFF4F2F7"
+        android:fontFamily="@font/montserrat_black"
+        android:letterSpacing="0.08"
+        android:paddingStart="14dp"
+        android:paddingEnd="18dp"
+        android:stateListAnimator="@null"
+        android:text="SETTINGS"
+        android:textColor="#FFF4F2F7"
+        android:textSize="14sp"
+        android:textStyle="bold|italic" />
+
+    <!-- left: logo, tagline, quick buttons -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="44dp"
+        android:layout_marginTop="6dp"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:contentDescription="Brevo Mobile"
+            android:src="@drawable/brevo_logo_full"
+            android:tag="fx_logo" />
+
+        <TextView
+            android:layout_width="340dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/roboto_regular"
+            android:lineSpacingMultiplier="1.15"
+            android:shadowColor="#FF000000"
+            android:shadowRadius="8"
+            android:text="Your city. Your story. Build a name on the streets, start a business or join a faction."
+            android:textColor="#FFF4F2F7"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/em_main_discord"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:background="@drawable/razx_chip"
+                android:clickable="true"
+                android:drawableStart="@drawable/razx_ic_discord"
+                android:drawablePadding="8dp"
+                android:focusable="true"
+                android:fontFamily="@font/montserrat_bold"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="14dp"
+                android:text="Discord"
+                android:textColor="#FFF4F2F7"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/em_main_rules"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/razx_chip"
+                android:clickable="true"
+                android:drawableStart="@drawable/razx_ic_rules"
+                android:drawablePadding="8dp"
+                android:focusable="true"
+                android:fontFamily="@font/montserrat_bold"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="14dp"
+                android:text="Rules"
+                android:textColor="#FFF4F2F7"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/em_main_support"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/razx_chip"
+                android:clickable="true"
+                android:drawableStart="@drawable/razx_ic_support"
+                android:drawablePadding="8dp"
+                android:focusable="true"
+                android:fontFamily="@font/montserrat_bold"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="14dp"
+                android:text="Support"
+                android:textColor="#FFF4F2F7"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- bottom-right: live server card + PLAY -->
+    <LinearLayout
+        android:layout_width="330dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="22dp"
+        android:layout_marginBottom="20dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/em_main_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/razx_chip"
+            android:fontFamily="@font/roboto_regular"
+            android:padding="12dp"
+            android:text="Game files are not installed yet. Tap Play to download them."
+            android:textColor="#FFF4F2F7"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/em_main_server"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/razx_chip"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/em_main_server_dot"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:background="@drawable/razx_dot_on" />
+
+                <TextView
+                    android:id="@+id/em_main_server_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/montserrat_black"
+                    android:maxLines="1"
+                    android:text="BREVO MOBILE"
+                    android:textColor="#FFF4F2F7"
+                    android:textSize="16sp"
+                    android:textStyle="bold|italic" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableEnd="@drawable/em_ic_chevron"
+                    android:drawableTint="#FFABA7BA"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:gravity="center_vertical"
+                    android:text="CHANGE"
+                    android:textColor="#FFABA7BA"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/em_main_server_info"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/roboto_medium"
+                android:text="Checking server..."
+                android:textColor="#FF3BE3FF"
+                android:textSize="12sp" />
+
+            <ProgressBar
+                android:id="@+id/em_main_server_bar"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_marginTop="8dp"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@drawable/em_progress" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/em_main_play"
+            android:layout_width="match_parent"
+            android:layout_height="78dp"
+            android:background="@drawable/ce_btn_gold"
+            android:drawableStart="@drawable/em_ic_play"
+            android:drawablePadding="12dp"
+            android:drawableTint="#FFFFFFFF"
+            android:elevation="8dp"
+            android:fontFamily="@font/montserrat_black"
+            android:gravity="center"
+            android:letterSpacing="0.1"
+            android:paddingStart="64dp"
+            android:paddingEnd="64dp"
+            android:shadowColor="#40000000"
+            android:shadowDy="2"
+            android:shadowRadius="2"
+            android:stateListAnimator="@null"
+            android:tag="fx_pulse"
+            android:text="PLAY"
+            android:textColor="#FFFFFFFF"
+            android:textSize="34sp"
+            android:textStyle="bold|italic" />
+    </LinearLayout>
+
+    <!-- bottom-left: tips + version -->
+    <LinearLayout
+        android:layout_width="460dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="26dp"
+        android:layout_marginBottom="16dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/razx_ic_check"
+            android:drawablePadding="8dp"
+            android:drawableTint="#FFFF7A3D"
+            android:fontFamily="@font/roboto_regular"
+            android:gravity="center_vertical"
+            android:maxLines="2"
+            android:shadowColor="#FF000000"
+            android:shadowRadius="6"
+            android:tag="fx_tips"
+            android:text="Your progress is saved to your account."
+            android:textColor="#E6F4F2F7"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/em_main_version"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/roboto_regular"
+            android:text="v0.0"
+            android:textColor="#8CF4F2F7"
+            android:textSize="11sp" />
+    </LinearLayout>
+</FrameLayout>

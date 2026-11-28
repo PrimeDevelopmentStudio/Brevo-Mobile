@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Razx Mobile RP: adaptive icon background -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:type="radial" android:gradientRadius="96dp" android:centerX="0.7" android:centerY="0.85"
+        android:startColor="#FF5A1530" android:centerColor="#FF1A0E24" android:endColor="#FF07070C" />
+</shape>

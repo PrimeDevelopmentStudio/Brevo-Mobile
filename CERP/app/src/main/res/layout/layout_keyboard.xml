@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Razx chat input: channel bar (LOCAL, OOC, ACTION, RADIO...) + input row -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/main_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#F00B0B12"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/_10sdp"
+        android:paddingTop="@dimen/_4sdp"
+        android:paddingRight="@dimen/_10sdp"
+        android:paddingBottom="@dimen/_4sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <HorizontalScrollView
+            android:id="@+id/main_input_channels_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_4sdp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/main_input_channels"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.razxmobile.launcher.util.CustomEditText
+                android:id="@+id/main_et_input"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/_10sdp"
+                android:layout_weight="0.7"
+                android:background="#33000000"
+                android:ems="10"
+                android:hint="Write a message..."
+                android:imeOptions="actionUnspecified|actionGo|actionSend|actionDone|flagNoFullscreen|flagNoExtractUi"
+                android:inputType="text"
+                android:paddingLeft="@dimen/_6sdp"
+                android:paddingTop="@dimen/_4sdp"
+                android:paddingRight="@dimen/_6sdp"
+                android:paddingBottom="@dimen/_4sdp"
+                android:singleLine="true"
+                android:textColor="#F3F1F6"
+                android:textColorHint="#63616F"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/main_but_input_prev"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/_5sdp"
+                android:layout_weight="0.1"
+                android:background="#1FFFFFFF"
+                android:gravity="center"
+                android:minWidth="@dimen/_25sdp"
+                android:minHeight="@dimen/_25sdp"
+                android:text="&#x22C1;"
+                android:textColor="#F3F1F6"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/main_but_input_next"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/_5sdp"
+                android:layout_weight="0.1"
+                android:background="#1FFFFFFF"
+                android:gravity="center"
+                android:minWidth="@dimen/_25sdp"
+                android:minHeight="@dimen/_25sdp"
+                android:text="&#x22C0;"
+                android:textColor="#F3F1F6"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/main_but_input_slash"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.1"
+                android:background="#FF2D55"
+                android:gravity="center"
+                android:minWidth="@dimen/_25sdp"
+                android:minHeight="@dimen/_25sdp"
+                android:text="/"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

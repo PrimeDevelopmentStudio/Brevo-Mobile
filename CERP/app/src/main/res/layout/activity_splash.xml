@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Razx Mobile RP splash: animated night city, logo in the middle, crimson loading line at the bottom -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF07070C">
+
+    <com.razxmobile.launcher.util.RazxBackgroundView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ImageView
+        android:layout_width="380dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginBottom="24dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="Brevo Mobile"
+        android:src="@drawable/brevo_logo_full"
+        android:tag="fx_logo" />
+
+    <com.razxmobile.launcher.util.RazxMusicButton
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="20dp"
+        android:background="@drawable/razx_icon_btn"
+        android:padding="11dp" />
+
+    <LinearLayout
+        android:id="@+id/em_splash_loading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="28dp"
+            android:layout_marginEnd="28dp"
+            android:layout_marginBottom="8dp"
+            android:drawableStart="@drawable/razx_ic_check"
+            android:drawablePadding="8dp"
+            android:drawableTint="#FFFF7A3D"
+            android:fontFamily="@font/roboto_regular"
+            android:gravity="center_vertical"
+            android:shadowColor="#FF000000"
+            android:shadowRadius="6"
+            android:tag="fx_tips"
+            android:text="Your progress is saved to your account."
+            android:textColor="#E6F4F2F7"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/em_splash_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="28dp"
+            android:layout_marginBottom="10dp"
+            android:fontFamily="@font/montserrat_bold"
+            android:letterSpacing="0.3"
+            android:text="LOADING THE CITY..."
+            android:textColor="#B3F4F2F7"
+            android:textSize="12sp" />
+
+        <ProgressBar
+            android:id="@+id/em_splash_progress"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:max="100"
+            android:progress="0"
+            android:progressDrawable="@drawable/em_progress" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/em_splash_offline"
+        android:layout_width="360dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/em_panel"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/montserrat_black"
+            android:text="NO CONNECTION"
+            android:textColor="#FFFF2D55"
+            android:textSize="22sp"
+            android:textStyle="bold|italic" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/roboto_regular"
+            android:text="Check your Wi-Fi or mobile data and try again."
+            android:textColor="#B3F4F2F7"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/em_splash_retry"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/ce_btn_gold"
+            android:fontFamily="@font/montserrat_black"
+            android:letterSpacing="0.08"
+            android:stateListAnimator="@null"
+            android:text="TRY AGAIN"
+            android:textColor="#FFFFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold|italic" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Razx Mobile RP server list: full-width rows -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF07070C">
+
+    <com.razxmobile.launcher.util.RazxBackgroundView
+        android:id="@+id/em_server_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/razx_scrim_dim" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="40dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="40dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/em_server_back"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/ce_btn_outline"
+                android:contentDescription="Back"
+                android:padding="11dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/em_ic_back"
+                android:tint="#FFFF2D55" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/montserrat_black"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.06"
+                    android:text="CHOOSE YOUR CITY"
+                    android:textColor="#FFF4F2F7"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:id="@+id/em_server_subtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:text="Servers"
+                    android:textColor="#FFFF2D55"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Razx Mobile RP: rulebook -->
+            <Button
+                android:id="@+id/em_server_rules"
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/razx_icon_btn"
+                android:drawableStart="@drawable/razx_ic_book"
+                android:drawablePadding="8dp"
+                android:fontFamily="@font/montserrat_black"
+                android:paddingStart="14dp"
+                android:paddingEnd="18dp"
+                android:stateListAnimator="@null"
+                android:text="RULES"
+                android:textColor="#FFF4F2F7"
+                android:textSize="15sp"
+                android:textStyle="bold|italic" />
+
+            <!-- Razx Mobile RP: player reports -->
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="52dp"
+                android:clipChildren="false"
+                android:paddingTop="6dp"
+                android:paddingEnd="6dp">
+
+                <Button
+                    android:id="@+id/em_server_reports"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:background="@drawable/razx_btn_report"
+                    android:drawableStart="@drawable/razx_ic_flag"
+                    android:drawablePadding="8dp"
+                    android:elevation="6dp"
+                    android:fontFamily="@font/montserrat_black"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="18dp"
+                    android:stateListAnimator="@null"
+                    android:text="REPORTS"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold|italic" />
+
+                <TextView
+                    android:id="@+id/em_server_reports_badge"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="-6dp"
+                    android:layout_marginEnd="-6dp"
+                    android:background="@drawable/razx_badge"
+                    android:elevation="8dp"
+                    android:fontFamily="@font/montserrat_black"
+                    android:gravity="center"
+                    android:text="1"
+                    android:textColor="#FFE0153C"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:layoutAnimation="@anim/razx_list_in"
+            android:id="@+id/em_server_list"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingBottom="16dp" />
+    </LinearLayout>
+</FrameLayout>

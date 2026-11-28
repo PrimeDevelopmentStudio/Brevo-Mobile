@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Razx Mobile RP: darkens the left side so the logo and text stay readable over the animated city -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="0" android:startColor="#B307070C" android:centerColor="#4D07070C" android:endColor="#0007070C" />
+</shape>

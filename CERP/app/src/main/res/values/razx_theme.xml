@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Razx Mobile RP launcher palette -->
+    <color name="em_bg_dark">#FF07070C</color>
+    <color name="em_purple">#FFFF2D55</color>
+    <color name="em_purple_dark">#FF8C1430</color>
+    <color name="em_magenta">#FFFF7A3D</color>
+    <color name="em_cyan">#FF3BE3FF</color>
+    <color name="em_gold">#FFFF5A4A</color>
+    <color name="em_glass">#1FFFFFFF</color>
+    <color name="em_glass_strong">#33FFFFFF</color>
+    <color name="em_glass_stroke">#40FFFFFF</color>
+    <color name="em_text">#FFFFFFFF</color>
+    <color name="em_text_dim">#B3FFFFFF</color>
+    <color name="em_text_faint">#73FFFFFF</color>
+    <color name="em_danger">#FFFF4D6D</color>
+    <color name="em_success">#FF34D399</color>
+
+    <string name="em_title_razx">RAZX</string>
+    <string name="em_title_sub">MOBILE RP</string>
+    <string name="em_title_mobile">M O B I L E   R P</string>
+
+    <style name="Razx" />
+
+    <style name="Theme.Razx.Launcher" parent="Theme.AppCompat.Light.NoActionBar.FullScreen">
+        <item name="colorPrimary">@color/em_purple</item>
+        <item name="colorPrimaryDark">@color/em_bg_dark</item>
+        <item name="colorAccent">@color/em_cyan</item>
+        <item name="colorControlActivated">@color/em_cyan</item>
+        <item name="colorControlNormal">@color/em_text_dim</item>
+        <item name="android:windowBackground">@color/em_bg_dark</item>
+        <item name="android:textColorPrimary">@color/em_text</item>
+        <item name="android:textColorSecondary">@color/em_text_dim</item>
+        <item name="android:textColorHint">@color/em_text_faint</item>
+        <item name="android:windowAnimationStyle">@style/Razx.WindowAnim</item>
+    </style>
+
+    <!-- Razx Mobile RP: screen-to-screen slide + fade -->
+    <style name="Razx.WindowAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/razx_screen_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/razx_screen_out</item>
+        <item name="android:activityCloseEnterAnimation">@anim/razx_screen_back_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/razx_screen_back_out</item>
+    </style>
+
+    <!-- Razx Mobile RP: dialogs pop in / shrink out -->
+    <style name="Razx.DialogAnim">
+        <item name="android:windowEnterAnimation">@anim/razx_dialog_in</item>
+        <item name="android:windowExitAnimation">@anim/razx_dialog_out</item>
+    </style>
+
+    <!-- Razx Mobile RP: text field with a leading icon -->
+    <style name="Razx.Field">
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@null</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:textColor">@color/em_text</item>
+        <item name="android:textColorHint">@color/em_text_faint</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/roboto_regular</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textCursorDrawable">@null</item>
+    </style>
+
+    <string-array name="razx_report_rules">
+        <item>4.3 DM - Deathmatching</item>
+        <item>4.4 VDM - Vehicle DM</item>
+        <item>4.1 MG - Metagaming</item>
+        <item>4.2 PG - Powergaming</item>
+        <item>4.5 RK - Revenge kill</item>
+        <item>4.6 Non-RP</item>
+        <item>4.7 FearRP ignored</item>
+        <item>4.8 Combat logging</item>
+        <item>4.9 NLR broken</item>
+        <item>03 Green zone violation</item>
+        <item>1.1 Disrespect / harassment</item>
+        <item>1.2 Cheats / hacks</item>
+        <item>1.3 Bug abuse</item>
+        <item>1.4 Advertising</item>
+        <item>1.5 Impersonation</item>
+        <item>1.6 Multiple accounts</item>
+        <item>12 Robbery / crime rules</item>
+        <item>13 Reckless driving</item>
+        <item>07 Family / gang rules</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="razx_tips">
+        <item>Your progress is saved to your account, even if you reinstall the game.</item>
+        <item>Every account can have up to 3 characters.</item>
+        <item>Use a role-play name like Arjun_Rathore.</item>
+        <item>Lower the graphics in Settings if the game runs slow on your phone.</item>
+        <item>Join the Discord for events, updates and support.</item>
+        <item>Turn the launcher music on or off with the speaker button.</item>
+    </string-array>
+
+    <string-array name="razx_rules">
+        <item>Respect: no insults, threats, discrimination or harassment towards players or admins.</item>
+        <item>Fair play: no cheats, bots, modified game files or bug abuse. Report bugs to the admins.</item>
+        <item>Role-play: use a Name_Surname nickname and stay in character during role-play.</item>
+        <item>No advertising of other servers, projects or websites.</item>
+        <item>Accounts: do not share, sell or buy accounts or in-game items for real money.</item>
+        <item>Follow admin instructions. Appeals go through Discord.</item>
+    </string-array>
+
+    <style name="Razx.Input">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/em_input_bg</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textColor">@color/em_text</item>
+        <item name="android:textColorHint">@color/em_text_faint</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/roboto_regular</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:drawablePadding">10dp</item>
+    </style>
+
+    <style name="Razx.Label">
+        <item name="android:textColor">@color/em_text_dim</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/montserrat_bold</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="Razx.PrimaryButton">
+        <item name="android:layout_height">50dp</item>
+        <item name="android:background">@drawable/em_btn_primary</item>
+        <item name="android:textColor">@color/em_text</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/montserrat_bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="Razx.GlassButton" parent="Razx.PrimaryButton">
+        <item name="android:background">@drawable/em_btn_glass</item>
+    </style>
+
+    <style name="Razx.SettingRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">60dp</item>
+        <item name="android:background">@drawable/em_card_glass</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+</resources>

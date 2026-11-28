@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- money plate under the map: dark glass with a light rim, rounded like a tab -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:topLeftRadius="@dimen/_4sdp" android:topRightRadius="@dimen/_4sdp"
+                android:bottomLeftRadius="@dimen/_9sdp" android:bottomRightRadius="@dimen/_9sdp" />
+            <gradient android:angle="270" android:startColor="#CC24211B" android:endColor="#E6100F0C" />
+            <stroke android:width="1dp" android:color="#55FFFFFF" />
+        </shape>
+    </item>
+</layer-list>

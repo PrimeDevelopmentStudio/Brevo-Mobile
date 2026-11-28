@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Razx Mobile RP: main action button (crimson to ember) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle"><corners android:radius="4dp" /><solid android:color="#4DFF2D55" /></shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle"><corners android:radius="4dp" /><gradient android:angle="0" android:startColor="#FFD92046" android:endColor="#FFE0602A" /></shape>
+    </item>
+    <item>
+        <layer-list>
+            <item><shape android:shape="rectangle"><corners android:radius="4dp" /><gradient android:angle="0" android:startColor="#FFFF2D55" android:endColor="#FFFF7A3D" /></shape></item>
+            <item android:bottom="24dp"><shape android:shape="rectangle"><corners android:topLeftRadius="4dp" android:topRightRadius="4dp" /><solid android:color="#14FFFFFF" /></shape></item>
+        </layer-list>
+    </item>
+</selector>

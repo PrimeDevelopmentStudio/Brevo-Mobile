@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Razx Mobile RP characters: three tall cards, action bar at the bottom -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF07070C">
+
+    <com.razxmobile.launcher.util.RazxBackgroundView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/razx_scrim_dim" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="34dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="34dp"
+        android:paddingBottom="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/em_char_back"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/ce_btn_outline"
+                android:contentDescription="Back"
+                android:padding="11dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/em_ic_back"
+                android:tint="#FFFF2D55" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/montserrat_black"
+                android:letterSpacing="0.06"
+                android:text="YOUR CHARACTERS"
+                android:textColor="#FFF4F2F7"
+                android:textSize="26sp" />
+
+            <TextView
+                android:id="@+id/em_char_server"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/montserrat_bold"
+                android:letterSpacing="0.08"
+                android:text="Server"
+                android:textColor="#FFFF2D55"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layoutAnimation="@anim/razx_list_in"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="60dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="60dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <include android:id="@+id/em_slot_0" layout="@layout/item_character_slot" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <include android:id="@+id/em_slot_1" layout="@layout/item_character_slot" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <include android:id="@+id/em_slot_2" layout="@layout/item_character_slot" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/roboto_regular"
+                android:text="Hold a card to delete the character"
+                android:textColor="#66F4F2F7"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/em_char_play"
+                android:tag="fx_pulse"
+                android:layout_width="300dp"
+                android:layout_height="50dp"
+                android:background="@drawable/ce_btn_gold"
+                android:enabled="false"
+                android:fontFamily="@font/montserrat_black"
+            android:textStyle="bold|italic"
+                android:letterSpacing="0.1"
+                android:stateListAnimator="@null"
+                android:text="Select a character"
+                android:textAllCaps="true"
+                android:textColor="#FFFFFFFF"
+                android:textSize="17sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Razx Mobile RP: progress line (crimson, ember, ice) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape><corners android:radius="2dp" /><solid android:color="#1FFFFFFF" /></shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape><corners android:radius="2dp" /><gradient android:angle="0" android:startColor="#FFFF2D55" android:centerColor="#FFFF7A3D" android:endColor="#FF3BE3FF" /></shape>
+        </clip>
+    </item>
+</layer-list>

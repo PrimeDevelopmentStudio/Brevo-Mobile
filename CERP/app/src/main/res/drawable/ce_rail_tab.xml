@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- settings side rail: active tab = gold bar on the left + warm highlight -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <layer-list>
+            <item><shape android:shape="rectangle"><gradient android:angle="0" android:startColor="#33FF2D55" android:endColor="#00FF2D55" /></shape></item>
+            <item android:gravity="start|fill_vertical" android:width="3dp">
+                <shape android:shape="rectangle"><solid android:color="#FFFF2D55" /></shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle"><solid android:color="#14F4F2F7" /></shape>
+    </item>
+    <item><shape android:shape="rectangle"><solid android:color="#00000000" /></shape></item>
+</selector>

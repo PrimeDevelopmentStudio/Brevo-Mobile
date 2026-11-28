@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stylised player model used on the character-selection pedestals -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="100dp" android:height="212dp" android:viewportWidth="100" android:viewportHeight="212">
+    <!-- arms -->
+    <path android:pathData="M21,55 Q23,48 29,49 L32,104 Q32,112 26,112 Q19,112 19,104 Z M79,55 Q77,48 71,49 L68,104 Q68,112 74,112 Q81,112 81,104 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="50" android:startY="48" android:endX="50" android:endY="112" android:startColor="#FFE9E4FF" android:endColor="#FFB9A8F5" />
+        </aapt:attr>
+    </path>
+    <!-- legs -->
+    <path android:pathData="M31,108 L49,108 L48,196 Q48,202 42,202 L38,202 Q33,202 33,196 Z M51,108 L69,108 L67,196 Q67,202 62,202 L58,202 Q52,202 52,196 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="50" android:startY="108" android:endX="50" android:endY="202" android:startColor="#FFCFC4FA" android:endColor="#FF8F7AE6" />
+        </aapt:attr>
+    </path>
+    <!-- shoes -->
+    <path android:fillColor="#FF2A2350" android:pathData="M33,199 L48,199 L48,208 L27,208 Q27,201 33,199 Z M52,199 L67,199 Q73,201 73,208 L52,208 Z" />
+    <!-- torso / jacket -->
+    <path android:pathData="M27,55 Q27,46 36,45 L64,45 Q73,46 73,55 L70,112 L30,112 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="50" android:startY="45" android:endX="50" android:endY="112" android:startColor="#FFFFFFFF" android:endColor="#FFD3C8FF" />
+        </aapt:attr>
+    </path>
+    <!-- jacket opening + belt -->
+    <path android:fillColor="#33FF2D55" android:pathData="M48,46 L52,46 L52,106 L48,106 Z" />
+    <path android:fillColor="#552A2350" android:pathData="M30,104 L70,104 L70,110 L30,110 Z" />
+    <!-- neck -->
+    <path android:fillColor="#FFEDE8FF" android:pathData="M45,36 L55,36 L55,46 L45,46 Z" />
+    <!-- head -->
+    <path android:pathData="M50,8 A15,16 0 1,1 49.99,8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="50" android:startY="8" android:endX="50" android:endY="40" android:startColor="#FFFFFFFF" android:endColor="#FFE2DAFF" />
+        </aapt:attr>
+    </path>
+    <!-- hair -->
+    <path android:fillColor="#FF2A2350" android:pathData="M35.5,20 Q37,7 50,7 Q63,7 64.5,20 Q58,14 50,15 Q42,14 35.5,20 Z" />
+</vector>

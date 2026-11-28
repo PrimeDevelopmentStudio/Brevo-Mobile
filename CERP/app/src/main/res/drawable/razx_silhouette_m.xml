@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Razx Mobile RP: male silhouette for the ID photo -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="60dp" android:height="150dp" android:viewportWidth="120" android:viewportHeight="300">
+    <path android:fillColor="#E6F4F2F7" android:pathData="M60,10a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+    <path android:fillColor="#E6F4F2F7" android:pathData="M30,70H90Q102,70 104,84L112,170Q113,180 104,180H98L92,112L90,286Q90,296 80,296H70Q63,296 63,288L62,190H58L57,288Q57,296 50,296H40Q30,296 30,286L28,112L22,180H16Q7,180 8,170L16,84Q18,70 30,70Z" />
+</vector>

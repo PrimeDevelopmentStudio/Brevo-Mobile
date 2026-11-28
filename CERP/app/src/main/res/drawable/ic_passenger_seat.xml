@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="40dp"
+    android:viewportWidth="60"
+    android:viewportHeight="40">
+
+    <!-- Силуэт пассажира сидящего в кресле -->
+    <!-- Голова -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,6 A4,4 0 1,1 30,5.99 Z" />
+    <!-- Тело -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M26,12 Q26,10 30,10 Q34,10 34,12 L34,22 Q34,24 30,24 Q26,24 26,22 Z" />
+    <!-- Ноги -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M26,22 L24,32 L28,32 L30,24 L32,32 L36,32 L34,22 Z" />
+    <!-- Спинка кресла -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:fillColor="#00000000"
+        android:pathData="M20,8 L20,28 Q20,30 22,30 L38,30 Q40,30 40,28 L40,8" />
+    <!-- Сиденье -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:fillColor="#00000000"
+        android:pathData="M20,22 L40,22" />
+    <!-- Стрелка "войти" -->
+    <path
+        android:fillColor="#4FC3F7"
+        android:pathData="M44,18 L52,18 L52,15 L58,20 L52,25 L52,22 L44,22 Z" />
+</vector>

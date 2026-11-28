@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- character card (not selected): dark, thin frame -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle"><corners android:radius="3dp" /><gradient android:angle="270" android:startColor="#CC15121E" android:endColor="#E607070C" /><stroke android:width="1dp" android:color="#4DF4F2F7" /></shape></item>
+</layer-list>
