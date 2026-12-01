@@ -1,5 +1,5 @@
--- Run on the RAZX database (s321177_endless). The PHP API creates these itself on its first request.
--- Razx Mobile RP launcher database (tables are prefixed so they never collide with the gamemode's own `accounts` table)
+-- Run on the BREVOMOBILE database (s321177_endless). The PHP API creates these itself on its first request.
+-- BrevoMobile RP launcher database (tables are prefixed so they never collide with the gamemode's own `accounts` table)
 CREATE TABLE IF NOT EXISTS launcher_accounts (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   email VARCHAR(120) NOT NULL UNIQUE,

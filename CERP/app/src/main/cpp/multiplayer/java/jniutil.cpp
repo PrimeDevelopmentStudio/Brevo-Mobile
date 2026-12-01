@@ -118,7 +118,7 @@ CJavaWrapper::CJavaWrapper(JNIEnv *env, jobject activity)
     s_hideActionPopup = GetMethodSafe(env, clas, "hideActionPopup", "()V");
     s_showSpawnSelect = GetMethodSafe(env, clas, "showSpawnSelect", "([B)V");
     s_hideSpawnSelect = GetMethodSafe(env, clas, "hideSpawnSelect", "()V");
-    s_razxUi = GetMethodSafe(env, clas, "razxUi", "([B)V");
+    s_brevomobileUi = GetMethodSafe(env, clas, "brevomobileUi", "([B)V");
     s_spawnSelectError = GetMethodSafe(env, clas, "spawnSelectError", "([B)V");
 
     s_updateSpeedInfo = GetMethodSafe(env, clas, "updateSpeedInfo", "(IIIIIIII)V");
@@ -303,7 +303,7 @@ void CJavaWrapper::ShowActionPopup(const char* title, const char* button1, int a
 
 void CJavaWrapper::HideActionPopup() { CallVoid(s_hideActionPopup); }
 
-// Razx Mobile RP: spawn selection screen ("~em~spawn|...", "~em~spawnok", "~em~spawnerr|...")
+// BrevoMobile RP: spawn selection screen ("~em~spawn|...", "~em~spawnok", "~em~spawnerr|...")
 void CJavaWrapper::ShowSpawnSelect(const char* data)
 {
     if (!s_showSpawnSelect) return;
@@ -321,10 +321,10 @@ void CJavaWrapper::ShowSpawnSelect(const char* data)
 
 void CJavaWrapper::HideSpawnSelect() { CallVoid(s_hideSpawnSelect); }
 
-// Razx HUD: "~em~ui|..." lines from the gamemode (online, notification cards, job card)
-void CJavaWrapper::RazxUi(const char* data)
+// BrevoMobile HUD: "~em~ui|..." lines from the gamemode (online, notification cards, job card)
+void CJavaWrapper::BrevoMobileUi(const char* data)
 {
-    if (!s_razxUi) return;
+    if (!s_brevomobileUi) return;
     JNIEnv* env = GetEnv();
     if (!env) return;
     const char* src = data ? data : "";
@@ -332,7 +332,7 @@ void CJavaWrapper::RazxUi(const char* data)
     jbyteArray arr = env->NewByteArray(len);
     if (!arr) { env->ExceptionClear(); return; }
     env->SetByteArrayRegion(arr, 0, len, reinterpret_cast<const jbyte*>(src));
-    env->CallVoidMethod(activity, s_razxUi, arr);
+    env->CallVoidMethod(activity, s_brevomobileUi, arr);
     env->DeleteLocalRef(arr);
     EXCEPTION_CHECK(env);
 }

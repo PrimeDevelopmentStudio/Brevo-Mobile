@@ -74,9 +74,9 @@ uint32_t CPad__GetSprint_hook(uintptr_t thiz, uint32_t unk)
     }
 }
 
-// Razx HUD jump button: one "just pressed" + a few frames of "held" (for climbing)
-volatile bool g_bRazxJumpPress = false;
-volatile int g_iRazxJumpHold = 0;
+// BrevoMobile HUD jump button: one "just pressed" + a few frames of "held" (for climbing)
+volatile bool g_bBrevoMobileJumpPress = false;
+volatile int g_iBrevoMobileJumpHold = 0;
 
 uint32_t(*CPad__JumpJustDown)(uintptr_t thiz);
 uint32_t CPad__JumpJustDown_hook(uintptr_t thiz)
@@ -95,7 +95,7 @@ uint32_t CPad__JumpJustDown_hook(uintptr_t thiz)
     }
     else
     {
-        if (g_bRazxJumpPress) { g_bRazxJumpPress = false; LocalPlayerKeys.bKeys[ePadKeys::KEY_JUMP] = 1; return 1; }
+        if (g_bBrevoMobileJumpPress) { g_bBrevoMobileJumpPress = false; LocalPlayerKeys.bKeys[ePadKeys::KEY_JUMP] = 1; return 1; }
         LocalPlayerKeys.bKeys[ePadKeys::KEY_JUMP] = CPad__JumpJustDown(thiz);
         return LocalPlayerKeys.bKeys[ePadKeys::KEY_JUMP];
     }
@@ -111,7 +111,7 @@ uint32_t CPad__GetJump_hook(uintptr_t thiz)
     }
     else
     {
-        if (g_iRazxJumpHold > 0) { g_iRazxJumpHold--; LocalPlayerKeys.bKeys[ePadKeys::KEY_JUMP] = 1; return 1; }
+        if (g_iBrevoMobileJumpHold > 0) { g_iBrevoMobileJumpHold--; LocalPlayerKeys.bKeys[ePadKeys::KEY_JUMP] = 1; return 1; }
         LocalPlayerKeys.bKeys[ePadKeys::KEY_JUMP] = CPad__JumpJustDown(thiz);
         return LocalPlayerKeys.bKeys[ePadKeys::KEY_JUMP];
     }
@@ -126,7 +126,7 @@ uint32_t CPad__GetAutoClimb_hook(uintptr_t thiz)
     }
     else
     {
-        if (g_iRazxJumpHold > 0) { LocalPlayerKeys.bKeys[ePadKeys::KEY_JUMP] = 1; return 1; }
+        if (g_iBrevoMobileJumpHold > 0) { LocalPlayerKeys.bKeys[ePadKeys::KEY_JUMP] = 1; return 1; }
         LocalPlayerKeys.bKeys[ePadKeys::KEY_JUMP] = CPad__GetAutoClimb(thiz);
         return LocalPlayerKeys.bKeys[ePadKeys::KEY_JUMP];
     }

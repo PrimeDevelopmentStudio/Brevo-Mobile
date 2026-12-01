@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Razx Mobile RP: keeps running animators on their views -->
-    <item name="razx_fx_anim" type="id" />
-</resources>

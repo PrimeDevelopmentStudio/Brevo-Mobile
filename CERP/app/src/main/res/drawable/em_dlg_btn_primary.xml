@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Razx Mobile RP: main action button (crimson to ember) -->
+<!-- BrevoMobile RP: main action button (crimson to ember) -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_enabled="false">
         <shape android:shape="rectangle"><corners android:radius="4dp" /><solid android:color="#4DFF2D55" /></shape>

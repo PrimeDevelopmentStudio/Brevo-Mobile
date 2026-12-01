@@ -184,7 +184,7 @@ public class DialogAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
                 }
             }
         }
-        // Razx style: "1." in gold before the first column, other columns green (unless the server coloured them)
+        // BrevoMobile style: "1." in gold before the first column, other columns green (unless the server coloured them)
         int position = viewHolder.getAdapterPosition();
         viewHolder.mRawText = viewHolder.mFields[0].getText().toString();
         String number = (position + 1) + ". ";

@@ -20,7 +20,7 @@ import androidx.core.content.res.ResourcesCompat;
 
 import com.razxmobile.game.R;
 import com.razxmobile.launcher.util.LauncherUi;
-import com.razxmobile.launcher.util.RazxFx;
+import com.razxmobile.launcher.util.BrevoMobileFx;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -30,7 +30,7 @@ import java.io.InputStream;
 import java.util.Locale;
 
 /**
- * Razx Mobile RP - official rulebook (assets/razx_rules.json).
+ * BrevoMobile RP - official rulebook (assets/brevomobile_rules.json).
  * Left: Important notice, chapters 01-16 (server rules), RP meanings and terms, final declaration.
  * Right: the chapter as rule cards with a coloured punishment ladder, examples and a "Report" shortcut.
  * Search finds rules and terms across the whole book and jumps to the card.
@@ -39,7 +39,7 @@ public class RulesActivity extends AppCompatActivity {
 
     public static final String EXTRA_OPEN = "open";   // section id like "04", "terms" or a rule code like "4.3"
 
-    private static final int C_TEXT = 0xFFF4F2F7, C_DIM = 0xFFABA7BA, C_RAZX = 0xFFFF2D55, C_EMBER = 0xFFFF7A3D, C_ICE = 0xFF3BE3FF;
+    private static final int C_TEXT = 0xFFF4F2F7, C_DIM = 0xFFABA7BA, C_BREVOMOBILE = 0xFFFF2D55, C_EMBER = 0xFFFF7A3D, C_ICE = 0xFF3BE3FF;
 
     private JSONObject book;
     private JSONArray sections, terms;
@@ -76,7 +76,7 @@ public class RulesActivity extends AppCompatActivity {
         });
 
         try {
-            book = new JSONObject(readAsset("razx_rules.json"));
+            book = new JSONObject(readAsset("brevomobile_rules.json"));
             sections = book.optJSONArray("sections");
             terms = book.optJSONArray("terms");
             ((TextView) findViewById(R.id.em_rules_version)).setText(book.optString("version"));
@@ -120,14 +120,14 @@ public class RulesActivity extends AppCompatActivity {
     private void navItem(String num, String title, String count, String key, View.OnClickListener l) {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setBackgroundResource(R.drawable.razx_toggle);
+        row.setBackgroundResource(R.drawable.brevomobile_toggle);
         row.setPadding(dp(8), dp(8), dp(10), dp(8));
         row.setTag(key);
         row.setClickable(true);
         row.setFocusable(true);
         TextView n = text(num, 12, 0xFFFFFFFF, R.font.montserrat_black);
         n.setGravity(Gravity.CENTER);
-        n.setBackgroundResource(R.drawable.razx_seg_indicator);
+        n.setBackgroundResource(R.drawable.brevomobile_seg_indicator);
         row.addView(n, new LinearLayout.LayoutParams(dp(30), dp(26)));
         TextView t = text(title, 13, C_TEXT, R.font.montserrat_bold);
         t.setMaxLines(2);
@@ -136,7 +136,7 @@ public class RulesActivity extends AppCompatActivity {
         row.addView(t, tl);
         if (!count.isEmpty()) row.addView(text(count, 11, C_DIM, R.font.montserrat_bold));
         row.setOnClickListener(l);
-        RazxFx.press(row);
+        BrevoMobileFx.press(row);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = dp(6);
         nav.addView(row, lp);
@@ -166,12 +166,12 @@ public class RulesActivity extends AppCompatActivity {
         content.addView(title(book.optString("name"), "OFFICIAL SERVER RULES & REGULATIONS"));
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        box.setBackgroundResource(R.drawable.razx_notice);
+        box.setBackgroundResource(R.drawable.brevomobile_notice);
         box.setPadding(dp(14), dp(12), dp(14), dp(12));
-        TextView h = text("IMPORTANT NOTICE", 13, C_RAZX, R.font.montserrat_black);
-        h.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.razx_ic_info, 0, 0, 0);
+        TextView h = text("IMPORTANT NOTICE", 13, C_BREVOMOBILE, R.font.montserrat_black);
+        h.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.brevomobile_ic_info, 0, 0, 0);
         h.setCompoundDrawablePadding(dp(8));
-        h.setCompoundDrawableTintList(ColorStateList.valueOf(C_RAZX));
+        h.setCompoundDrawableTintList(ColorStateList.valueOf(C_BREVOMOBILE));
         h.setGravity(Gravity.CENTER_VERTICAL);
         box.addView(h);
         JSONArray n = book.optJSONArray("notice");
@@ -244,7 +244,7 @@ public class RulesActivity extends AppCompatActivity {
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         TextView code = text(it.optString("code"), 12, 0xFFFFFFFF, R.font.montserrat_black);
-        code.setBackgroundResource(R.drawable.razx_seg_indicator);
+        code.setBackgroundResource(R.drawable.brevomobile_seg_indicator);
         code.setGravity(Gravity.CENTER);
         code.setPadding(dp(8), 0, dp(8), 0);
         head.addView(code, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(24)));
@@ -266,7 +266,7 @@ public class RulesActivity extends AppCompatActivity {
         if (!it.optString("example").isEmpty()) {
             LinearLayout ex = new LinearLayout(this);
             ex.setOrientation(LinearLayout.VERTICAL);
-            ex.setBackgroundResource(R.drawable.razx_example);
+            ex.setBackgroundResource(R.drawable.brevomobile_example);
             ex.setPadding(dp(12), dp(8), dp(12), dp(10));
             TextView el = text("EXAMPLE", 10, C_ICE, R.font.montserrat_black);
             el.setLetterSpacing(0.14f);
@@ -290,7 +290,7 @@ public class RulesActivity extends AppCompatActivity {
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
             View dot = new View(this);
-            dot.setBackgroundResource(R.drawable.razx_pill);
+            dot.setBackgroundResource(R.drawable.brevomobile_pill);
             dot.setBackgroundTintList(ColorStateList.valueOf(col));
             LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(8), dp(8));
             dl.rightMargin = dp(10);
@@ -298,7 +298,7 @@ public class RulesActivity extends AppCompatActivity {
             TextView lbl = text(x.optString("label"), 12, C_DIM, R.font.montserrat_bold);
             row.addView(lbl, new LinearLayout.LayoutParams(dp(190), ViewGroup.LayoutParams.WRAP_CONTENT));
             TextView val = text(x.optString("value"), 12, levelTextColor(x.optString("level")), R.font.montserrat_black);
-            val.setBackgroundResource(R.drawable.razx_pill);
+            val.setBackgroundResource(R.drawable.brevomobile_pill);
             val.setBackgroundTintList(ColorStateList.valueOf(col));
             val.setPadding(dp(10), dp(4), dp(10), dp(4));
             val.setMaxLines(3);
@@ -320,7 +320,7 @@ public class RulesActivity extends AppCompatActivity {
             JSONObject t = terms.optJSONObject(i);
             LinearLayout c = card();
             c.setTag("term:" + t.optString("abbr"));
-            TextView ab = text(t.optString("abbr"), 22, C_RAZX, R.font.montserrat_black);
+            TextView ab = text(t.optString("abbr"), 22, C_BREVOMOBILE, R.font.montserrat_black);
             ab.setTypeface(ab.getTypeface(), android.graphics.Typeface.BOLD_ITALIC);
             c.addView(ab);
             if (!t.optString("name").equalsIgnoreCase(t.optString("abbr"))) c.addView(text(t.optString("name"), 14, C_TEXT, R.font.montserrat_bold));
@@ -336,7 +336,7 @@ public class RulesActivity extends AppCompatActivity {
         }
         if (grid != null && grid.getChildCount() == 1) grid.addView(new View(this), weight(10));
         LinearLayout f = card();
-        f.setBackgroundResource(R.drawable.razx_notice);
+        f.setBackgroundResource(R.drawable.brevomobile_notice);
         f.addView(para("Not sure if something breaks the rules? Ask an admin before you act, or send a report with proof and let the admins decide.", C_TEXT));
         content.addView(f, mw(6));
         if (highlight != null) flash("term:" + highlight);
@@ -410,7 +410,7 @@ public class RulesActivity extends AppCompatActivity {
         c.addView(b, mw(2));
         c.setClickable(true);
         c.setOnClickListener(l);
-        RazxFx.press(c);
+        BrevoMobileFx.press(c);
         return c;
     }
 
@@ -429,7 +429,7 @@ public class RulesActivity extends AppCompatActivity {
             while (p != null && p != content) { y += p.getTop(); p = (View) p.getParent(); }
             scroll.smoothScrollTo(0, Math.max(0, y - dp(12)));
             android.graphics.drawable.Drawable old = v.getBackground();
-            v.setBackgroundResource(R.drawable.razx_rule_flash);
+            v.setBackgroundResource(R.drawable.brevomobile_rule_flash);
             v.postDelayed(() -> v.setBackground(old), 1800);
         });
     }
@@ -455,7 +455,7 @@ public class RulesActivity extends AppCompatActivity {
         l.addView(b);
         if (!small.isEmpty()) l.addView(text(small, 12, C_DIM, R.font.montserrat_bold));
         View rule = new View(this);
-        rule.setBackgroundResource(R.drawable.razx_rule);
+        rule.setBackgroundResource(R.drawable.brevomobile_rule);
         LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(2));
         rl.topMargin = dp(8);
         l.addView(rule, rl);
@@ -467,7 +467,7 @@ public class RulesActivity extends AppCompatActivity {
         String[][] items = {{"warn", "Warning"}, {"mute", "Mute"}, {"jail", "Jail"}, {"ban", "Ban"}, {"perm", "Permanent"}, {"org", "Org / staff"}};
         for (String[] it : items) {
             TextView t = text(it[1], 11, levelTextColor(it[0]), R.font.montserrat_black);
-            t.setBackgroundResource(R.drawable.razx_pill);
+            t.setBackgroundResource(R.drawable.brevomobile_pill);
             t.setBackgroundTintList(ColorStateList.valueOf(levelColor(it[0])));
             t.setPadding(dp(9), dp(3), dp(9), dp(3));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -496,7 +496,7 @@ public class RulesActivity extends AppCompatActivity {
         c.setGravity(Gravity.CENTER_VERTICAL);
         TextView n = text(num, 14, 0xFFFFFFFF, R.font.montserrat_black);
         n.setGravity(Gravity.CENTER);
-        n.setBackgroundResource(R.drawable.razx_seg_indicator);
+        n.setBackgroundResource(R.drawable.brevomobile_seg_indicator);
         c.addView(n, new LinearLayout.LayoutParams(dp(34), dp(30)));
         TextView tt = text(t + "  ›", 14, C_TEXT, R.font.montserrat_bold);
         LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
@@ -504,27 +504,27 @@ public class RulesActivity extends AppCompatActivity {
         c.addView(tt, tl);
         c.setClickable(true);
         c.setOnClickListener(l);
-        RazxFx.press(c);
+        BrevoMobileFx.press(c);
         return c;
     }
 
     private TextView reportLink(String rule) {
-        TextView r = text("REPORT", 11, C_RAZX, R.font.montserrat_black);
-        r.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.razx_ic_flag, 0, 0, 0);
-        r.setCompoundDrawableTintList(ColorStateList.valueOf(C_RAZX));
+        TextView r = text("REPORT", 11, C_BREVOMOBILE, R.font.montserrat_black);
+        r.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.brevomobile_ic_flag, 0, 0, 0);
+        r.setCompoundDrawableTintList(ColorStateList.valueOf(C_BREVOMOBILE));
         r.setCompoundDrawablePadding(dp(4));
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPadding(dp(8), dp(6), dp(4), dp(6));
         r.setClickable(true);
         r.setOnClickListener(v -> report(rule));
-        RazxFx.press(r);
+        BrevoMobileFx.press(r);
         return r;
     }
 
     private LinearLayout card() {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
-        c.setBackgroundResource(R.drawable.razx_rule_card);
+        c.setBackgroundResource(R.drawable.brevomobile_rule_card);
         c.setPadding(dp(14), dp(12), dp(14), dp(12));
         return c;
     }

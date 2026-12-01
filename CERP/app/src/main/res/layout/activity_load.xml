@@ -5,14 +5,14 @@
     android:layout_height="match_parent"
     android:background="@color/em_bg_dark">
 
-    <com.razxmobile.launcher.util.RazxBackgroundView
+    <com.razxmobile.launcher.util.BrevoMobileBackgroundView
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/razx_scrim_dim" />
+        android:background="@drawable/brevomobile_scrim_dim" />
 
     <ImageView
         android:layout_width="300dp"

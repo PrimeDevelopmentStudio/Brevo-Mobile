@@ -40,10 +40,10 @@ import com.razxmobile.launcher.util.LauncherUi;
 import java.util.Locale;
 
 /**
- * Razx Mobile RP - before the game loads:
+ * BrevoMobile RP - before the game loads:
  *   1) "First time here" / "I play here already"  (regular players go straight to the loading screen,
  *      the choice is remembered)
- *   2) first time: the Razx guide (animated host) explains the server, speaking with the phone's
+ *   2) first time: the BrevoMobile guide (animated host) explains the server, speaking with the phone's
  *      text-to-speech, with lip sync, blinking, breathing and hand gestures.
  *      Top: language switch English / Hindi. Bottom: the subtitle in the other language.
  *   Real-person version: put res/raw/guide_en.mp4 and res/raw/guide_hi.mp4 into the app (your own,
@@ -52,7 +52,7 @@ import java.util.Locale;
 public class WelcomeActivity extends Activity {
 
     public static final String PREFS = "endless_launcher";
-    public static final String KEY_DONE = "razx_welcome_done";
+    public static final String KEY_DONE = "brevomobile_welcome_done";
 
     /** true when the welcome screen still has to be shown before the game */
     public static boolean needed(Context c) {
@@ -97,7 +97,7 @@ public class WelcomeActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
-        hindi = getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean("razx_welcome_hi", false);
+        hindi = getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean("brevomobile_welcome_hi", false);
         FrameLayout stage = new FrameLayout(this);
         stage.addView(new Backdrop(this), new FrameLayout.LayoutParams(-1, -1));
         root = new FrameLayout(this);
@@ -193,7 +193,7 @@ public class WelcomeActivity extends Activity {
         bubble.setPadding(dp(20), dp(16), dp(20), dp(16));
         LinearLayout whoRow = new LinearLayout(this);
         whoRow.setGravity(Gravity.CENTER_VERTICAL);
-        TextView who = text("RIYA  ·  RAZX GUIDE", 12, RED, true);
+        TextView who = text("RIYA  ·  BREVOMOBILE GUIDE", 12, RED, true);
         who.setLetterSpacing(0.1f);
         whoRow.addView(who, new LinearLayout.LayoutParams(0, -2, 1));
         wave = new WaveView(this);
@@ -309,7 +309,7 @@ public class WelcomeActivity extends Activity {
     private void setLang(boolean hi) {
         if (hindi == hi) return;
         hindi = hi;
-        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean("razx_welcome_hi", hi).apply();
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean("brevomobile_welcome_hi", hi).apply();
         paintLang();
         if (video != null) { startIntro(); return; }
         applyVoice();
@@ -570,7 +570,7 @@ public class WelcomeActivity extends Activity {
 
     // ================================================================== the animated host
     /**
-     * Riya, drawn in code (original Razx character): breathing, swaying, blinking, eyes that move,
+     * Riya, drawn in code (original BrevoMobile character): breathing, swaying, blinking, eyes that move,
      * lip sync from the voice (every spoken word opens the mouth), and hand gestures per line
      * (wave, open palm, pointing, both hands).
      */
@@ -655,7 +655,7 @@ public class WelcomeActivity extends Activity {
             path.close();
             p.setColor(0xFFFF2D55);
             cv.drawPath(path, p);
-            // razx badge
+            // brevomobile badge
             p.setColor(0xFFFFFFFF);
             p.setTextSize(9 * s);
             p.setTypeface(Typeface.DEFAULT_BOLD);

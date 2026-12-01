@@ -133,14 +133,16 @@ public class SAMP extends GTASA implements CustomKeyboard.InputListener, HeightP
 
     public void showDialog(int dialogId, int dialogTypeId, byte[] bArr, byte[] bArr2, byte[] bArr3, byte[] bArr4) {
         final String caption = new String(bArr, StandardCharsets.UTF_8);
-        final String content = new String(bArr2, StandardCharsets.UTF_8);
+        final String content = dialogId >= 31000 && dialogId <= 31009 && "EM".equals(caption)
+                ? com.razxmobile.game.ui.Hud.decodeNameSafe(bArr2)
+                : new String(bArr2, StandardCharsets.UTF_8);
         final String leftBtnText = new String(bArr3, StandardCharsets.UTF_8);
         final String rightBtnText = new String(bArr4, StandardCharsets.UTF_8);
-        // Razx main menu data travels as hidden dialogs (caption "EM", ids 31000..31009)
+        // BrevoMobile main menu data travels as hidden dialogs (caption "EM", ids 31000..31009)
         if (dialogId >= 31000 && dialogId <= 31009 && "EM".equals(caption)) {
             runOnUiThread(() -> {
-                try { com.razxmobile.game.ui.razx.RazxMenu.onData(this, dialogId, content); }
-                catch (Exception e) { Log.e(TAG, "razx menu data", e); }
+                try { com.razxmobile.game.ui.brevomobile.BrevoMobileMenu.onData(this, dialogId, content); }
+                catch (Exception e) { Log.e(TAG, "brevomobile menu data", e); }
             });
             return;
         }
@@ -343,19 +345,19 @@ public class SAMP extends GTASA implements CustomKeyboard.InputListener, HeightP
 
     public native void onEventBackPressed();
 
-    /** Back closes the Razx menu / phone / wheel first. */
-    private boolean closeRazxWindows() {
-        boolean any = com.razxmobile.game.ui.razx.RazxMenu.isOpen() || com.razxmobile.game.ui.razx.RazxPhone.isOpen()
-                || com.razxmobile.game.ui.razx.RazxWheel.isOpen();
-        com.razxmobile.game.ui.razx.RazxMenu.close();
-        com.razxmobile.game.ui.razx.RazxPhone.close();
-        com.razxmobile.game.ui.razx.RazxWheel.close();
+    /** Back closes the BrevoMobile menu / phone / wheel first. */
+    private boolean closeBrevoMobileWindows() {
+        boolean any = com.razxmobile.game.ui.brevomobile.BrevoMobileMenu.isOpen() || com.razxmobile.game.ui.brevomobile.BrevoMobilePhone.isOpen()
+                || com.razxmobile.game.ui.brevomobile.BrevoMobileWheel.isOpen();
+        com.razxmobile.game.ui.brevomobile.BrevoMobileMenu.close();
+        com.razxmobile.game.ui.brevomobile.BrevoMobilePhone.close();
+        com.razxmobile.game.ui.brevomobile.BrevoMobileWheel.close();
         return any;
     }
 
     @Override
     public void onBackPressed() {
-        if (closeRazxWindows()) return;
+        if (closeBrevoMobileWindows()) return;
         super.onBackPressed();
         onEventBackPressed();
     }
@@ -363,7 +365,7 @@ public class SAMP extends GTASA implements CustomKeyboard.InputListener, HeightP
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
-            if (closeRazxWindows()) return true;
+            if (closeBrevoMobileWindows()) return true;
             onEventBackPressed();
         }
         return super.onKeyDown(keyCode, event);

@@ -36,10 +36,10 @@ public:
     // context action pop-up (replaces ALT / Y / N): action codes 1 ALT, 2 Y, 3 N
     void ShowActionPopup(const char* title, const char* button1, int action1, const char* button2, int action2);
     void HideActionPopup();
-    // Razx Mobile RP spawn selection
+    // BrevoMobile RP spawn selection
     void ShowSpawnSelect(const char* data);
     void HideSpawnSelect();
-    void RazxUi(const char* data);
+    void BrevoMobileUi(const char* data);
     void SpawnSelectError(const char* msg);
 
     void ShowNotification(int type, char *text, int duration, char *actionforBtn, char *textBtn);
@@ -102,7 +102,7 @@ public:
     jmethodID s_hideActionPopup = nullptr;
     jmethodID s_showSpawnSelect = nullptr;
     jmethodID s_hideSpawnSelect = nullptr;
-    jmethodID s_razxUi = nullptr;
+    jmethodID s_brevomobileUi = nullptr;
     jmethodID s_spawnSelectError = nullptr;
 
     jmethodID s_showNotification = nullptr;

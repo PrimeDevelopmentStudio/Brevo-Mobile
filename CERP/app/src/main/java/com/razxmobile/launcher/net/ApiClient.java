@@ -19,7 +19,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Talks to server/razx-api (PHP). The database password is NEVER in the app -
+ * Talks to server/brevomobile-api (PHP). The database password is NEVER in the app -
  * only the API address (Settings.API_BASE_URL). If that address is empty the launcher
  * keeps working in local-only mode.
  */

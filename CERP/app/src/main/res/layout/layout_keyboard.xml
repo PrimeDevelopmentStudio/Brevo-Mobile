@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Razx chat input: channel bar (LOCAL, OOC, ACTION, RADIO...) + input row -->
+<!-- BrevoMobile chat input: channel bar (LOCAL, OOC, ACTION, RADIO...) + input row -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -49,7 +49,7 @@
                 android:background="#33000000"
                 android:ems="10"
                 android:hint="Write a message..."
-                android:imeOptions="actionUnspecified|actionGo|actionSend|actionDone|flagNoFullscreen|flagNoExtractUi"
+                android:imeOptions="actionSend|flagNoFullscreen|flagNoExtractUi"
                 android:inputType="text"
                 android:paddingLeft="@dimen/_6sdp"
                 android:paddingTop="@dimen/_4sdp"

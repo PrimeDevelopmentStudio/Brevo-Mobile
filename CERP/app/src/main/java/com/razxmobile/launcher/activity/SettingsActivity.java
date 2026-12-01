@@ -26,7 +26,7 @@ import com.razxmobile.game.R;
 import com.razxmobile.launcher.auth.AuthManager;
 import com.razxmobile.launcher.data.CharacterStore;
 import com.razxmobile.launcher.net.ApiClient;
-import com.razxmobile.launcher.util.RazxDialog;
+import com.razxmobile.launcher.util.BrevoMobileDialog;
 import com.razxmobile.launcher.util.GameConfig;
 import com.razxmobile.launcher.util.LauncherUi;
 import com.razxmobile.launcher.utils.Utils;
@@ -98,7 +98,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         section("Session");
         buttonRow("Log out", "Return to the login screen", R.drawable.em_ic_logout, false, v ->
-                RazxDialog.create(this, "Log out?", "You can log back in with your e-mail and password.")
+                BrevoMobileDialog.create(this, "Log out?", "You can log back in with your e-mail and password.")
                         .show("Log out", (a, b) -> {
                             if (ApiClient.enabled()) ApiClient.call(this, "logout", null, true, null);
                             AuthManager.logout(this);
@@ -109,7 +109,7 @@ public class SettingsActivity extends AppCompatActivity {
                             return null;
                         }));
         buttonRow("Delete account", "Removes the account and its characters from this device", R.drawable.em_ic_delete, true, v ->
-                RazxDialog.create(this, "Delete account?", "This removes your e-mail account and all characters saved on this device. Enter your password to confirm.")
+                BrevoMobileDialog.create(this, "Delete account?", "This removes your e-mail account and all characters saved on this device. Enter your password to confirm.")
                         .input("Password", null, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD)
                         .danger()
                         .show("Delete", (pw, b) -> {
@@ -183,7 +183,7 @@ public class SettingsActivity extends AppCompatActivity {
                 R.drawable.em_ic_check_files, false, v -> {
                     if (com.razxmobile.launcher.network.ZipCacheInstaller.isEnabled() && Utils.isGameInstalled()) {
                         // Zip mode: a reinstall means downloading the whole cache zip again
-                        RazxDialog.create(this, "Reinstall game files?",
+                        BrevoMobileDialog.create(this, "Reinstall game files?",
                                 "The full game cache (about 570 MB) will be downloaded and unpacked again. Your settings and nickname are kept.")
                                 .show("Reinstall", (a, b) -> {
                                     com.razxmobile.launcher.network.ZipCacheInstaller.forceReinstall();
@@ -200,7 +200,7 @@ public class SettingsActivity extends AppCompatActivity {
         section("Reset");
         buttonRow("Reset settings", "Restore all game options in Game and Interface to their defaults", R.drawable.em_ic_tune, false, v -> {
             if (!GameConfig.exists()) { LauncherUi.toast(this, "Install the game first"); return; }
-            RazxDialog.create(this, "Reset settings?", "Game and Interface options go back to their defaults. Your nickname and server are kept.")
+            BrevoMobileDialog.create(this, "Reset settings?", "Game and Interface options go back to their defaults. Your nickname and server are kept.")
                     .show("Reset", (a, b) -> {
                         LauncherUi.toast(this, GameConfig.resetDefaults() ? "Settings reset" : "Could not write settings.ini");
                         selectTab(currentTab);
@@ -209,7 +209,7 @@ public class SettingsActivity extends AppCompatActivity {
         });
 
         section("Debug");
-        buttonRow("Save debug log", "Saves the last crash + app log to RazxMobile/razx_debug_log.txt - send this file when reporting a crash",
+        buttonRow("Save debug log", "Saves the last crash + app log to BrevoMobile/brevomobile_debug_log.txt - send this file when reporting a crash",
                 R.drawable.em_ic_copy, false, v -> saveDebugLog());
 
         section("About");
@@ -235,7 +235,7 @@ public class SettingsActivity extends AppCompatActivity {
     // ---------------------------------------------------------------- actions
 
     private void changePassword() {
-        RazxDialog.create(this, "Change password", null)
+        BrevoMobileDialog.create(this, "Change password", null)
                 .input("Current password", null, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD)
                 .input2("New password (min " + AuthManager.MIN_PASSWORD + " characters)", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD)
                 .show("Save", (oldPw, newPw) -> {
@@ -283,12 +283,12 @@ public class SettingsActivity extends AppCompatActivity {
                     sb.append('\n');
                 }
 
-                java.io.File out = new java.io.File(Settings.path_cache, "razx_debug_log.txt");
+                java.io.File out = new java.io.File(Settings.path_cache, "brevomobile_debug_log.txt");
                 try {
                     out.getParentFile().mkdirs();
                     try (java.io.FileWriter w = new java.io.FileWriter(out, false)) { w.write(sb.toString()); }
                 } catch (Exception noSharedStorage) {
-                    out = new java.io.File(getExternalFilesDir(null), "razx_debug_log.txt");
+                    out = new java.io.File(getExternalFilesDir(null), "brevomobile_debug_log.txt");
                     try (java.io.FileWriter w = new java.io.FileWriter(out, false)) { w.write(sb.toString()); }
                 }
                 result = "Saved: " + out.getAbsolutePath();

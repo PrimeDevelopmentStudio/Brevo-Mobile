@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Razx Mobile RP rulebook: chapters on the left (server rules, then RP terms), the chapter on the right, search on top -->
+<!-- BrevoMobile RP rulebook: chapters on the left (server rules, then RP terms), the chapter on the right, search on top -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FF07070C">
 
-    <com.razxmobile.launcher.util.RazxBackgroundView
+    <com.razxmobile.launcher.util.BrevoMobileBackgroundView
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
@@ -33,7 +33,7 @@
                 android:id="@+id/em_rules_back"
                 android:layout_width="44dp"
                 android:layout_height="44dp"
-                android:background="@drawable/razx_icon_btn"
+                android:background="@drawable/brevomobile_icon_btn"
                 android:contentDescription="Back"
                 android:padding="11dp"
                 android:scaleType="fitCenter"
@@ -44,10 +44,10 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_marginStart="14dp"
-                android:background="@drawable/razx_seg_indicator"
+                android:background="@drawable/brevomobile_seg_indicator"
                 android:contentDescription="@null"
                 android:padding="9dp"
-                android:src="@drawable/razx_ic_book" />
+                android:src="@drawable/brevomobile_ic_book" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -80,17 +80,17 @@
                 android:id="@+id/em_rules_search_box"
                 android:layout_width="260dp"
                 android:layout_height="44dp"
-                android:background="@drawable/razx_field"
+                android:background="@drawable/brevomobile_field"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingStart="12dp"
                 android:paddingEnd="6dp">
 
-                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:contentDescription="@null" android:src="@drawable/razx_ic_search" android:tint="#FFABA7BA" />
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:contentDescription="@null" android:src="@drawable/brevomobile_ic_search" android:tint="#FFABA7BA" />
 
                 <EditText
                     android:id="@+id/em_rules_search"
-                    style="@style/Razx.Field"
+                    style="@style/BrevoMobile.Field"
                     android:layout_width="0dp"
                     android:layout_height="44dp"
                     android:layout_weight="1"
@@ -107,7 +107,7 @@
                     android:contentDescription="Clear search"
                     android:padding="8dp"
                     android:scaleType="fitCenter"
-                    android:src="@drawable/razx_ic_x"
+                    android:src="@drawable/brevomobile_ic_x"
                     android:tint="#FFABA7BA"
                     android:visibility="gone" />
             </LinearLayout>
@@ -117,8 +117,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="44dp"
                 android:layout_marginStart="10dp"
-                android:background="@drawable/razx_btn_report"
-                android:drawableStart="@drawable/razx_ic_flag"
+                android:background="@drawable/brevomobile_btn_report"
+                android:drawableStart="@drawable/brevomobile_ic_flag"
                 android:drawablePadding="8dp"
                 android:fontFamily="@font/montserrat_black"
                 android:paddingStart="14dp"
@@ -156,14 +156,14 @@
                 android:layout_height="match_parent"
                 android:layout_marginStart="14dp"
                 android:layout_weight="1"
-                android:background="@drawable/razx_panel">
+                android:background="@drawable/brevomobile_panel">
 
                 <ScrollView
                     android:id="@+id/em_rules_scroll"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:overScrollMode="never"
-                    android:scrollbarThumbVertical="@drawable/razx_seg_indicator"
+                    android:scrollbarThumbVertical="@drawable/brevomobile_seg_indicator"
                     android:scrollbarSize="3dp">
 
                     <LinearLayout

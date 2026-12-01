@@ -9,12 +9,12 @@ void CMobileSettings::InjectHooks() {
     CHook::Write(g_libGTASA + (VER_x32 ? 0x00679A3C : 0x851498), &ms_MobileSettings);
 }
 
-// ------------------------------------------------------------------ Razx graphics presets
+// ------------------------------------------------------------------ BrevoMobile graphics presets
 // The game keeps its settings in CMobileSettings::ms_MobileSettings (see InjectHooks), so
 // writing a value here is the same as moving the slider in the GTA settings menu.
 #include <jni.h>
 
-static void RazxSetPart(eMobileSettings id, float part)
+static void BrevoMobileSetPart(eMobileSettings id, float part)
 {
     MobileSettings& m = CMobileSettings::ms_MobileSettings[id];
     if (m.max <= m.min) return;               // not loaded yet
@@ -38,7 +38,7 @@ Java_com_razxmobile_game_ui_Hud_nativeGraphics(JNIEnv* env, jobject thiz, jint l
     // Visual quality and resolution rebuild render targets: changing them during the game
     // could close it, so they stay as set in the GTA settings menu.
     (void)visuals; (void)resolution;
-    RazxSetPart(MS_DrawDistance, drawDist[level]);
-    RazxSetPart(MS_Shadows, shadows[level]);
-    RazxSetPart(MS_CarReflections, reflections[level]);
+    BrevoMobileSetPart(MS_DrawDistance, drawDist[level]);
+    BrevoMobileSetPart(MS_Shadows, shadows[level]);
+    BrevoMobileSetPart(MS_CarReflections, reflections[level]);
 }

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Razx Mobile RP: server offline dot -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <size android:width="10dp" android:height="10dp" />
-    <solid android:color="#FFFF4D6D" />
-    <stroke android:width="3dp" android:color="#40FF4D6D" />
-</shape>

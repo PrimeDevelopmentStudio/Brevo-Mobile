@@ -18,7 +18,7 @@ import com.razxmobile.game.R;
 import com.razxmobile.game.ui.Damp;
 import com.razxmobile.launcher.data.CharacterStore;
 import com.razxmobile.launcher.net.ApiClient;
-import com.razxmobile.launcher.util.RazxDialog;
+import com.razxmobile.launcher.util.BrevoMobileDialog;
 import com.razxmobile.launcher.util.GameConfig;
 import com.razxmobile.launcher.util.LauncherUi;
 import com.razxmobile.launcher.utils.GetStoragePermission;
@@ -176,7 +176,7 @@ public class CharacterSelectActivity extends AppCompatActivity {
     private void onSlotLongClick(int slot) {
         String name = CharacterStore.getName(this, slot);
         if (name == null) return;
-        RazxDialog.create(this, "Delete character?",
+        BrevoMobileDialog.create(this, "Delete character?",
                         name + " will be removed from this device. Your progress on the server is not affected.")
                 .danger()
                 .show("Delete", (a, b) -> {
@@ -297,7 +297,7 @@ public class CharacterSelectActivity extends AppCompatActivity {
 
     private void startLoader() {
         com.razxmobile.Settings.m_bCalledFromSplash = false;   // LoaderActivity -> game after checking files
-        // first launch: "First time / Regular player" + the Razx guide, then the loading screen
+        // first launch: "First time / Regular player" + the BrevoMobile guide, then the loading screen
         if (WelcomeActivity.needed(this)) { LauncherUi.go(this, WelcomeActivity.class, true); return; }
         LauncherUi.go(this, LoaderActivity.class, true);
     }

@@ -31,7 +31,7 @@ import java.util.Locale;
 import java.util.Random;
 
 /**
- * Razx Mobile RP - create character.
+ * BrevoMobile RP - create character.
  * The citizen ID card on the left updates live: name, photo (flips when the gender changes), age, origin,
  * ID number and barcode. Random name button, age with birth year, origin chips, server-rules agreement.
  */
@@ -59,7 +59,7 @@ public final class CreateCharacterDialog {
     private TextView preview, cardInfo, cardId, born, ageValue, error;
     private EditText name, surname;
     private SeekBar age;
-    private RazxBarcodeView barcode;
+    private BrevoMobileBarcodeView barcode;
     private CheckBox rules;
     private Button create;
 
@@ -77,7 +77,7 @@ public final class CreateCharacterDialog {
             int width = (int) (a.getResources().getDisplayMetrics().widthPixels * 0.9f);
             w.setLayout(width, WindowManager.LayoutParams.WRAP_CONTENT);
             w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
-            w.setWindowAnimations(R.style.Razx_DialogAnim);
+            w.setWindowAnimations(R.style.BrevoMobile_DialogAnim);
             w.setDimAmount(0.7f);
         }
 
@@ -127,7 +127,7 @@ public final class CreateCharacterDialog {
             chip.setTextColor(0xFFFFFFFF);
             chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
             chip.setTypeface(ResourcesCompat.getFont(a, R.font.montserrat_bold));
-            chip.setBackgroundResource(R.drawable.razx_toggle);
+            chip.setBackgroundResource(R.drawable.brevomobile_toggle);
             chip.setPadding((int) (14 * dp), 0, (int) (14 * dp), 0);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT);
             if (i > 0) lp.leftMargin = (int) (8 * dp);
@@ -136,7 +136,7 @@ public final class CreateCharacterDialog {
                 for (TextView t : regionViews) t.setSelected(t == chip);
                 refresh();
             });
-            RazxFx.press(chip);
+            BrevoMobileFx.press(chip);
             regions.addView(chip, lp);
             regionViews[i] = chip;
         }
@@ -158,7 +158,7 @@ public final class CreateCharacterDialog {
             v.animate().rotationBy(360f).setDuration(450).start();
             pulse(preview);
         });
-        d.findViewById(R.id.em_cc_rules_link).setOnClickListener(v -> RazxHome.showRules(a));
+        d.findViewById(R.id.em_cc_rules_link).setOnClickListener(v -> BrevoMobileHome.showRules(a));
 
         d.findViewById(R.id.em_cc_cancel).setOnClickListener(v -> d.dismiss());
         create.setOnClickListener(v -> {
@@ -172,15 +172,15 @@ public final class CreateCharacterDialog {
             } else {
                 error.setText(err);
                 error.setVisibility(View.VISIBLE);
-                RazxFx.shake(d.findViewById(R.id.em_cc_root));
+                BrevoMobileFx.shake(d.findViewById(R.id.em_cc_root));
             }
         });
 
-        RazxFx.press(male);
-        RazxFx.press(female);
-        RazxFx.press(create);
-        RazxFx.press(d.findViewById(R.id.em_cc_cancel));
-        RazxFx.press(d.findViewById(R.id.em_cc_random));
+        BrevoMobileFx.press(male);
+        BrevoMobileFx.press(female);
+        BrevoMobileFx.press(create);
+        BrevoMobileFx.press(d.findViewById(R.id.em_cc_cancel));
+        BrevoMobileFx.press(d.findViewById(R.id.em_cc_random));
         refresh();
 
         try {
@@ -195,7 +195,7 @@ public final class CreateCharacterDialog {
         male.setSelected(g == 1);
         female.setSelected(g == 2);
         card.animate().rotationY(90f).setDuration(160).withEndAction(() -> {
-            photo.setImageResource(g == 2 ? R.drawable.razx_silhouette_f : R.drawable.razx_silhouette_m);
+            photo.setImageResource(g == 2 ? R.drawable.brevomobile_silhouette_f : R.drawable.brevomobile_silhouette_m);
             card.setRotationY(-90f);
             card.animate().rotationY(0f).setDuration(220).start();
         }).start();

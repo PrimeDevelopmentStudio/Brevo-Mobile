@@ -1376,7 +1376,7 @@ void NvUtilInit_hook()
 
     NvUtilInit();
 
-    static char sStoragePath[] = "/storage/emulated/0/RazxMobile/";
+    static char sStoragePath[] = "/storage/emulated/0/BrevoMobile/";
     uintptr_t addrs[] = {
             g_libGTASA + (VER_x32 ? 0x6D687C : 0x8B46A8),
             g_libGTASA + (VER_x32 ? 0x6796A0 : 0x850D50)

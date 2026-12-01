@@ -23,7 +23,7 @@ public class ServerCardAdapter extends RecyclerView.Adapter<ServerCardAdapter.Ho
         public final int port;
         public int online, maxOnline;
         public final boolean x2;
-        /** Razx Mobile RP: shown locked with a "Coming soon" badge, cannot be joined. */
+        /** BrevoMobile RP: shown locked with a "Coming soon" badge, cannot be joined. */
         public boolean comingSoon;
         /** -1 = not checked yet, 0 = offline, otherwise ping in ms (live SA-MP query). */
         public int ping = -1;
@@ -82,7 +82,7 @@ public class ServerCardAdapter extends RecyclerView.Adapter<ServerCardAdapter.Ho
             h.signal.setImageTintList(ColorStateList.valueOf(0x59FFFFFF));
             h.join.setText("SOON");
             h.join.setTextColor(0xFFABA7BA);
-            h.join.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.razx_ic_lockbig, 0, 0, 0);
+            h.join.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.brevomobile_ic_lockbig, 0, 0, 0);
         } else {
             h.region.setText(it.region.isEmpty() ? it.host : it.region.toUpperCase());
             h.online.setText(it.maxOnline > 0 ? it.online + " / " + it.maxOnline : "—");

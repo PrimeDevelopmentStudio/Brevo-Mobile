@@ -24,7 +24,7 @@ public final class AuthManager {
 
     public static final int MIN_PASSWORD = 6;
 
-    private static final String PREFS = "razx_auth";
+    private static final String PREFS = "brevomobile_auth";
     private static final String KEY_SESSION = "session_email";
     private static final String KEY_ACC = "acc_";
     private static final String KEY_TOKEN = "token";
@@ -58,6 +58,13 @@ public final class AuthManager {
     public static boolean isLoggedIn(Context c) {
         String email = getCurrentEmail(c);
         return email != null && (prefs(c).contains(KEY_ACC + email) || getToken(c) != null);
+    }
+
+    public static void setGuestSession(Context c) {
+        prefs(c).edit()
+                .putString(KEY_SESSION, "guest@brevomobile.local")
+                .remove(KEY_TOKEN)
+                .apply();
     }
 
     public static String getToken(Context c) {

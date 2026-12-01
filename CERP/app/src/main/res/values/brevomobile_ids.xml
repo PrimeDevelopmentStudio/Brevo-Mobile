@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BrevoMobile RP: keeps running animators on their views -->
+    <item name="brevomobile_fx_anim" type="id" />
+</resources>

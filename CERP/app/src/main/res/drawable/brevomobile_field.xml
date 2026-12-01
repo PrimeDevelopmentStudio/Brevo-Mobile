@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BrevoMobile RP: input field (ice outline when focused, red when it has an error) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape android:shape="rectangle"><corners android:radius="6dp" /><solid android:color="#1AFF4D6D" /><stroke android:width="1.5dp" android:color="#FFFF4D6D" /></shape>
+    </item>
+    <item android:state_focused="true">
+        <shape android:shape="rectangle"><corners android:radius="6dp" /><solid android:color="#14FFFFFF" /><stroke android:width="1.5dp" android:color="#FF3BE3FF" /></shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle"><corners android:radius="6dp" /><solid android:color="#0FFFFFFF" /><stroke android:width="1dp" android:color="#29FFFFFF" /></shape>
+    </item>
+</selector>

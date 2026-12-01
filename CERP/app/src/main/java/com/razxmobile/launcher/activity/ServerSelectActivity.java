@@ -24,7 +24,7 @@ import com.razxmobile.launcher.util.LauncherUi;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Razx Mobile RP - server selection: live online + ping, coming-soon cities, player reports. */
+/** BrevoMobile RP - server selection: live online + ping, coming-soon cities, player reports. */
 public class ServerSelectActivity extends AppCompatActivity {
 
     private final List<ServerCardAdapter.Item> items = new ArrayList<>();
@@ -34,7 +34,7 @@ public class ServerSelectActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_server_select);
         LauncherUi.immersive(this);
-        // Razx Mobile RP: the background is the animated RazxBackgroundView (no blur needed)
+        // BrevoMobile RP: the background is the animated BrevoMobileBackgroundView (no blur needed)
 
         findViewById(R.id.em_server_back).setOnClickListener(v -> finish());
 
@@ -54,7 +54,7 @@ public class ServerSelectActivity extends AppCompatActivity {
         }
 
         RecyclerView list = findViewById(R.id.em_server_list);
-        list.setLayoutManager(new androidx.recyclerview.widget.LinearLayoutManager(this));   // Razx Mobile RP: full-width rows
+        list.setLayoutManager(new androidx.recyclerview.widget.LinearLayoutManager(this));   // BrevoMobile RP: full-width rows
         ServerCardAdapter adapter = new ServerCardAdapter(items, selected, (pos, item) -> {
             if (item.comingSoon) { showComingSoon(item); return; }
             ((ServerCardAdapter) list.getAdapter()).setSelected(pos);
@@ -64,7 +64,7 @@ public class ServerSelectActivity extends AppCompatActivity {
         serverList = list;
 
         findViewById(R.id.em_server_rules).setOnClickListener(v -> startActivity(new android.content.Intent(this, RulesActivity.class)));
-        // Razx Mobile RP: player reports
+        // BrevoMobile RP: player reports
         findViewById(R.id.em_server_reports).setOnClickListener(v -> {
             android.content.Intent i = new android.content.Intent(this, ReportsActivity.class);
             i.putExtra(ReportsActivity.EXTRA_SERVER, items.isEmpty() ? Settings.DEFAULT_SERVER_NAME : items.get(0).name);
@@ -72,7 +72,7 @@ public class ServerSelectActivity extends AppCompatActivity {
         });
     }
 
-    // ---------------------------------------------------------------- Razx Mobile RP: live status, badge, coming soon
+    // ---------------------------------------------------------------- BrevoMobile RP: live status, badge, coming soon
 
     private RecyclerView serverList;
     private final Runnable liveTick = new Runnable() {
@@ -81,7 +81,7 @@ public class ServerSelectActivity extends AppCompatActivity {
                 final int idx = i;
                 ServerCardAdapter.Item it = items.get(i);
                 if (it.comingSoon || it.host.isEmpty() || it.port <= 0) continue;
-                com.razxmobile.launcher.util.RazxServerQuery.query(it.host, it.port, r -> {
+                com.razxmobile.launcher.util.BrevoMobileServerQuery.query(it.host, it.port, r -> {
                     if (isFinishing() || isDestroyed() || idx >= items.size()) return;
                     it.ping = r.online ? Math.max(1, r.pingMs) : 0;
                     if (r.online) { it.online = r.players; it.maxOnline = r.maxPlayers; }
@@ -133,7 +133,7 @@ public class ServerSelectActivity extends AppCompatActivity {
         if (w != null) {
             w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
             w.setLayout((int) (getResources().getDisplayMetrics().widthPixels * 0.52f), android.view.WindowManager.LayoutParams.WRAP_CONTENT);
-            w.setWindowAnimations(R.style.Razx_DialogAnim);
+            w.setWindowAnimations(R.style.BrevoMobile_DialogAnim);
             w.setDimAmount(0.7f);
         }
         ((TextView) d.findViewById(R.id.em_soon_name)).setText(item.name.toUpperCase());
@@ -152,13 +152,13 @@ public class ServerSelectActivity extends AppCompatActivity {
         d.setOnDismissListener(x -> pulse.cancel());
 
         // notify me = Firebase topic for this server
-        android.content.SharedPreferences prefs = getSharedPreferences("razx_servers", MODE_PRIVATE);
+        android.content.SharedPreferences prefs = getSharedPreferences("brevomobile_servers", MODE_PRIVATE);
         String topic = "server_" + item.name.toLowerCase(java.util.Locale.US).replaceAll("[^a-z0-9]", "");
         android.widget.Button notify = d.findViewById(R.id.em_soon_notify);
         Runnable paint = () -> {
             boolean on = prefs.getBoolean(topic, false);
             notify.setText(on ? "YOU WILL BE NOTIFIED" : "NOTIFY ME");
-            notify.setCompoundDrawablesRelativeWithIntrinsicBounds(on ? R.drawable.razx_ic_check : R.drawable.razx_ic_bell, 0, 0, 0);
+            notify.setCompoundDrawablesRelativeWithIntrinsicBounds(on ? R.drawable.brevomobile_ic_check : R.drawable.brevomobile_ic_bell, 0, 0, 0);
             notify.setTextColor(on ? 0xFF2EE59D : 0xFFF4F2F7);
         };
         paint.run();
@@ -184,36 +184,48 @@ public class ServerSelectActivity extends AppCompatActivity {
             play.setText("PLAY ON " + target.name.toUpperCase());
             play.setOnClickListener(v -> { d.dismiss(); choose(target); });
         }
-        com.razxmobile.launcher.util.RazxFx.press(notify);
-        com.razxmobile.launcher.util.RazxFx.press(play);
+        com.razxmobile.launcher.util.BrevoMobileFx.press(notify);
+        com.razxmobile.launcher.util.BrevoMobileFx.press(play);
         try { d.show(); } catch (Exception ignored) { }
     }
 
     @SuppressWarnings("unchecked")
     private void buildList() {
         items.clear();
+
+        items.add(new ServerCardAdapter.Item(Settings.DEFAULT_SERVER_NAME, Settings.DEFAULT_SERVER_REGION,
+                Settings.DEFAULT_SERVER_HOST, Settings.DEFAULT_SERVER_PORT, 0, 0, false));
+        ServerCardAdapter.Item second = new ServerCardAdapter.Item(Settings.SERVER2_NAME, Settings.SERVER2_REGION,
+                Settings.SERVER2_HOST, Settings.SERVER2_PORT, 0, 0, false);
+        if (Settings.SERVER2_COMING_SOON || Settings.SERVER2_HOST.isEmpty()) second.soon();
+        items.add(second);
+
         try {
             if (Settings.USE_REMOTE_SERVER_LIST) for (Object o : new ArrayList<Object>(Lists.slist)) {
                 if (!(o instanceof Servers)) continue;
                 Servers s = (Servers) o;
                 if (s.getIP() == null || s.getIP().isEmpty()) continue;
-                items.add(new ServerCardAdapter.Item(s.getname(), "", s.getIP(), s.getPORT(),
-                        s.getOnline(), s.getmaxOnline(), Boolean.TRUE.equals(s.getx2())));
+                boolean alreadyAdded = false;
+                for (ServerCardAdapter.Item item : items) {
+                    if (item.host.equals(s.getIP()) && item.port == s.getPORT()) {
+                        alreadyAdded = true;
+                        break;
+                    }
+                }
+                if (!alreadyAdded) {
+                    items.add(new ServerCardAdapter.Item(s.getname(), "", s.getIP(), s.getPORT(),
+                            s.getOnline(), s.getmaxOnline(), Boolean.TRUE.equals(s.getx2())));
+                }
             }
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            android.util.Log.w("ServerSelect", "Could not read the remote server list; keeping configured servers", e);
         }
-        if (items.isEmpty()) {
-            items.add(new ServerCardAdapter.Item(Settings.DEFAULT_SERVER_NAME, Settings.DEFAULT_SERVER_REGION,
-                    Settings.DEFAULT_SERVER_HOST, Settings.DEFAULT_SERVER_PORT, 0, 0, false));
-        }
-        // Razx Mobile RP: second city (locked while it is "coming soon")
-        boolean has2 = false;
-        for (ServerCardAdapter.Item it : items) if (it.name.equalsIgnoreCase(Settings.SERVER2_NAME)) has2 = true;
-        if (!has2) {
-            ServerCardAdapter.Item two = new ServerCardAdapter.Item(Settings.SERVER2_NAME, Settings.SERVER2_REGION,
-                    Settings.SERVER2_HOST, Settings.SERVER2_PORT, 0, 0, false);
-            if (Settings.SERVER2_COMING_SOON || Settings.SERVER2_HOST.isEmpty()) two.soon();
-            items.add(two);
+        // BrevoMobile RP: second city (locked while it is "coming soon")
+        boolean has3 = false;
+        for (ServerCardAdapter.Item it : items) if (it.name.equalsIgnoreCase(Settings.SERVER3_NAME)) has3 = true;
+        if (!has3) {
+            items.add(new ServerCardAdapter.Item(Settings.SERVER3_NAME, Settings.SERVER3_REGION,
+                    "", 0, 0, 0, false).soon());
         }
     }
 

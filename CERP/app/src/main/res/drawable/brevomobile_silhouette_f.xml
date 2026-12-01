@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BrevoMobile RP: female silhouette for the ID photo -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="60dp" android:height="150dp" android:viewportWidth="120" android:viewportHeight="300">
+    <path android:fillColor="#E6F4F2F7" android:pathData="M60,12a22,22 0,1 1,0 44a22,22 0,1 1,0 -44z" />
+    <path android:fillColor="#E6F4F2F7" android:pathData="M38,68H82Q94,68 96,80L106,164Q107,174 98,174H93L86,110L100,200H84L82,288Q82,296 74,296H68Q62,296 62,288L61,200H59L58,288Q58,296 52,296H46Q38,296 38,288L36,200H20L34,110L27,174H22Q13,174 14,164L24,80Q26,68 38,68Z" />
+</vector>

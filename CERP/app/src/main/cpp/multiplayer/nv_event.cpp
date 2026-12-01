@@ -72,14 +72,14 @@ Java_com_razxmobile_game_ui_Hud_nativePressKey(JNIEnv* env, jobject thiz, jint k
     }
 }
 
-extern bool volatile g_bRazxJumpPress;
-extern int volatile g_iRazxJumpHold;
+extern bool volatile g_bBrevoMobileJumpPress;
+extern int volatile g_iBrevoMobileJumpHold;
 
 extern "C"
 JNIEXPORT void JNICALL
-Java_com_razxmobile_game_ui_Hud_nativeRazxJump(JNIEnv* env, jobject thiz) {
-    g_bRazxJumpPress = true;
-    g_iRazxJumpHold = 12;
+Java_com_razxmobile_game_ui_Hud_nativeBrevoMobileJump(JNIEnv* env, jobject thiz) {
+    g_bBrevoMobileJumpPress = true;
+    g_iBrevoMobileJumpHold = 12;
 }
 
 extern "C"

@@ -43,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
         Button settings = findViewById(R.id.em_main_settings);
 
         version.setText("v" + BuildConfig.VERSION_NAME + "  ·  Brevo Mobile");
-        com.razxmobile.launcher.util.RazxHome.attach(this);   // live server card, quick buttons
+        com.razxmobile.launcher.util.BrevoMobileHome.attach(this);   // live server card, quick buttons
 
         play.setOnClickListener(v -> {
             LauncherUi.press(v);

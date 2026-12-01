@@ -31,17 +31,17 @@ import com.razxmobile.game.R;
 import com.razxmobile.launcher.data.CharacterStore;
 import com.razxmobile.launcher.net.ApiClient;
 import com.razxmobile.launcher.util.LauncherUi;
-import com.razxmobile.launcher.util.RazxFx;
+import com.razxmobile.launcher.util.BrevoMobileFx;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Razx Mobile RP - player reports.
+ * BrevoMobile RP - player reports.
  * Left: the player's own reports with status and a red dot when an admin answered.
  * Right: the 5-question report form, or one report with a Sent -> In review -> Answer timeline,
  * the admin's result, the proof link and a chat with the admins.
- * Admins answer in server/razx-api/admin.php.
+ * Admins answer in server/brevomobile-api/admin.php.
  */
 public class ReportsActivity extends AppCompatActivity {
 
@@ -144,14 +144,22 @@ public class ReportsActivity extends AppCompatActivity {
             form.setVisibility(View.GONE);
             offline.setVisibility(View.VISIBLE);
             empty.setVisibility(View.VISIBLE);
-            empty.setText("Your reports are in the game: type /complaint.");
-            // no website: reports are made and answered in the game (/complaint in the gamemode)
+            empty.setText("Online complaints are unavailable. You can still contact admins in game.");
             findViewById(R.id.em_rep_new).setOnClickListener(v -> {
-                offline.animate().cancel();
-                offline.setScaleX(0.97f);
-                offline.setScaleY(0.97f);
-                offline.animate().scaleX(1f).scaleY(1f).setDuration(220).start();
-                android.widget.Toast.makeText(this, "Start the game and type /complaint", android.widget.Toast.LENGTH_LONG).show();
+                com.razxmobile.game.SAMP game = com.razxmobile.game.SAMP.getInstance();
+                if (game == null || game.isFinishing()) {
+                    android.widget.Toast.makeText(this, "In game, use /report to contact admins",
+                            android.widget.Toast.LENGTH_LONG).show();
+                    return;
+                }
+                try {
+                    game.sendCommand("/report".getBytes("windows-1251"));
+                    finish();
+                } catch (java.io.UnsupportedEncodingException e) {
+                    android.util.Log.e("ReportsActivity", "Could not open in-game report", e);
+                    android.widget.Toast.makeText(this, "Could not open in-game report",
+                            android.widget.Toast.LENGTH_LONG).show();
+                }
             });
             return;
         }
@@ -195,7 +203,7 @@ public class ReportsActivity extends AppCompatActivity {
     }
 
     private void buildRuleChips() {
-        String[] base = getResources().getStringArray(R.array.razx_report_rules);
+        String[] base = getResources().getStringArray(R.array.brevomobile_report_rules);
         String pre = getIntent().getStringExtra(EXTRA_RULE);
         java.util.List<String> rules = new java.util.ArrayList<>();
         if (pre != null && !pre.trim().isEmpty()) rules.add(pre.trim().length() > 60 ? pre.trim().substring(0, 60) : pre.trim());
@@ -219,12 +227,12 @@ public class ReportsActivity extends AppCompatActivity {
         c.setTextColor(0xFFFFFFFF);
         c.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         c.setTypeface(ResourcesCompat.getFont(this, R.font.montserrat_bold));
-        c.setBackgroundResource(R.drawable.razx_toggle);
+        c.setBackgroundResource(R.drawable.brevomobile_toggle);
         int p = dp(12);
         c.setPadding(p, 0, p, 0);
         c.setClickable(true);
         c.setFocusable(true);
-        RazxFx.press(c);
+        BrevoMobileFx.press(c);
         return c;
     }
 
@@ -346,7 +354,7 @@ public class ReportsActivity extends AppCompatActivity {
         error.setText(msg);
         error.setVisibility(View.VISIBLE);
         if (field != null) field.setActivated(true);
-        RazxFx.shake(findViewById(R.id.em_rep_form_box));
+        BrevoMobileFx.shake(findViewById(R.id.em_rep_form_box));
     }
 
     private void hideError() { error.setVisibility(View.GONE); }
@@ -382,7 +390,7 @@ public class ReportsActivity extends AppCompatActivity {
         int id = r.optInt("id");
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        box.setBackgroundResource(R.drawable.razx_toggle);
+        box.setBackgroundResource(R.drawable.brevomobile_toggle);
         box.setPadding(dp(12), dp(10), dp(12), dp(10));
         box.setTag(id);
         box.setClickable(true);
@@ -395,7 +403,7 @@ public class ReportsActivity extends AppCompatActivity {
         top.setGravity(Gravity.CENTER_VERTICAL);
         if (r.optBoolean("unread")) {
             View dot = new View(this);
-            dot.setBackgroundResource(R.drawable.razx_dot_off);
+            dot.setBackgroundResource(R.drawable.brevomobile_dot_off);
             LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(9), dp(9));
             dl.rightMargin = dp(6);
             top.addView(dot, dl);
@@ -412,7 +420,7 @@ public class ReportsActivity extends AppCompatActivity {
         box.addView(s);
 
         box.setOnClickListener(v -> openReport(id, true));
-        RazxFx.press(box);
+        BrevoMobileFx.press(box);
         return box;
     }
 
@@ -492,7 +500,7 @@ public class ReportsActivity extends AppCompatActivity {
 
     private void stepStyle(TextView t, boolean on, boolean bad) {
         t.setTextColor(on ? 0xFFF4F2F7 : 0x73FFFFFF);
-        t.setCompoundDrawablesRelativeWithIntrinsicBounds(on ? (bad ? R.drawable.razx_dot_off : R.drawable.razx_dot_on) : R.drawable.razx_dot_idle, 0, 0, 0);
+        t.setCompoundDrawablesRelativeWithIntrinsicBounds(on ? (bad ? R.drawable.brevomobile_dot_off : R.drawable.brevomobile_dot_on) : R.drawable.brevomobile_dot_idle, 0, 0, 0);
     }
 
     private View bubble(JSONObject m, boolean fresh) {
@@ -513,7 +521,7 @@ public class ReportsActivity extends AppCompatActivity {
         }
         boolean admin = "admin".equals(author);
         lp.gravity = admin ? Gravity.START : Gravity.END;
-        wrap.setBackgroundResource(admin ? R.drawable.razx_bubble_admin : R.drawable.razx_bubble_me);
+        wrap.setBackgroundResource(admin ? R.drawable.brevomobile_bubble_admin : R.drawable.brevomobile_bubble_me);
         wrap.setPadding(dp(12), dp(8), dp(12), dp(10));
         TextView who = text((admin ? "ADMIN · " : "") + m.optString("name") + "  ·  " + m.optString("at"), 10,
                 admin ? 0xFF3BE3FF : 0xFFFF8A9C, R.font.montserrat_bold);
@@ -558,7 +566,7 @@ public class ReportsActivity extends AppCompatActivity {
 
     private TextView pill(String status, String text) {
         TextView p = text(text.toUpperCase(), 9, 0xFF07070C, R.font.montserrat_black);
-        p.setBackgroundResource(R.drawable.razx_pill);
+        p.setBackgroundResource(R.drawable.brevomobile_pill);
         p.setBackgroundTintList(ColorStateList.valueOf(statusColor(status)));
         p.setPadding(dp(8), dp(2), dp(8), dp(2));
         return p;

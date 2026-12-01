@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Razx HUD. The HUD itself (status strip, radar frame, vitals, JUMP, R button,
-    notification cards) is drawn by com.razxmobile.game.ui.razx.RazxHud, which adds
+    BrevoMobile HUD. The HUD itself (status strip, radar frame, vitals, JUMP, R button,
+    notification cards) is drawn by com.razxmobile.game.ui.brevomobile.BrevoMobileHud, which adds
     its views into this layout at runtime. Only the action pop-up and the passenger
     button are defined here.
 -->

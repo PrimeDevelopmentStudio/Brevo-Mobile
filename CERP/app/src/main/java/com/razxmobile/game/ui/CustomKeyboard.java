@@ -85,9 +85,9 @@ public class CustomKeyboard {
 
         mInputHistory = new ArrayList<String>();
 
-        // Razx chat channels (LOCAL, OOC, ACTION, RADIO ...)
+        // BrevoMobile chat channels (LOCAL, OOC, ACTION, RADIO ...)
         try {
-            com.razxmobile.game.ui.razx.RazxChat.attach(act, layout.findViewById(R.id.main_input_channels), layout.findViewById(R.id.main_input_channels_bar));
+            com.razxmobile.game.ui.brevomobile.BrevoMobileChat.attach(act, layout.findViewById(R.id.main_input_channels), layout.findViewById(R.id.main_input_channels_bar));
         } catch (Exception ignored) {
         }
 
@@ -139,7 +139,14 @@ public class CustomKeyboard {
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent)
             {
-                if(i== EditorInfo.IME_ACTION_DONE || i == EditorInfo.IME_ACTION_NEXT)
+                boolean enterPressed = keyEvent != null
+                        && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER
+                        && keyEvent.getAction() == KeyEvent.ACTION_DOWN;
+                if (i == EditorInfo.IME_ACTION_DONE
+                        || i == EditorInfo.IME_ACTION_NEXT
+                        || i == EditorInfo.IME_ACTION_GO
+                        || i == EditorInfo.IME_ACTION_SEND
+                        || enterPressed)
                 {
                     Editable editableText = mInputEt.getText();
                     if(editableText != null)
@@ -150,7 +157,7 @@ public class CustomKeyboard {
 
                         OnInputEnd(str);
                     }
-
+                    return true;
                 }
                 return false;
             }
@@ -171,12 +178,8 @@ public class CustomKeyboard {
     public void ShowInputLayout()
     {
         mIsShowing = true;
-
-        mInputLayout.setVisibility(View.INVISIBLE);
-
+        mInputLayout.setVisibility(View.VISIBLE);
         mInputEt.requestFocus();
-        InputMethodManager imm = (InputMethodManager) mContext.getSystemService(Context.INPUT_METHOD_SERVICE);
-        imm.showSoftInput(mInputEt, InputMethodManager.SHOW_IMPLICIT);
 
         if(mAnimTask != null)
         {
@@ -187,12 +190,16 @@ public class CustomKeyboard {
         mAnimTask = new Runnable() {
             @Override
             public void run() {
-                mInputLayout.setVisibility(View.VISIBLE);
+                if (!mIsShowing || !mInputEt.isShown()) return;
                 mInputEt.requestFocus();
+                InputMethodManager imm = (InputMethodManager) mContext.getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (imm != null) {
+                    imm.showSoftInput(mInputEt, InputMethodManager.SHOW_IMPLICIT);
+                }
             }
         };
 
-        mInputLayout.postDelayed(mAnimTask, 60);
+        mInputLayout.post(mAnimTask);
 
         mCurrentHistoryMessage = 0;
 
@@ -219,10 +226,12 @@ public class CustomKeyboard {
             mAnimTask = null;
         }
 
-        if(mContext.getCurrentFocus() != null)
+        if (mInputEt.getWindowToken() != null)
         {
             InputMethodManager inputMethodManager = (InputMethodManager) mContext.getSystemService(Context.INPUT_METHOD_SERVICE);
-            inputMethodManager.hideSoftInputFromWindow(mContext.getCurrentFocus().getWindowToken(), 0);
+            if (inputMethodManager != null) {
+                inputMethodManager.hideSoftInputFromWindow(mInputEt.getWindowToken(), 0);
+            }
         }
         mInputLayout.setVisibility(View.GONE);
 
@@ -239,7 +248,7 @@ public class CustomKeyboard {
 
         InputListener listener = (InputListener)mContext;
 
-        listener.OnInputEnd(com.razxmobile.game.ui.razx.RazxChat.apply(str));
+        listener.OnInputEnd(com.razxmobile.game.ui.brevomobile.BrevoMobileChat.apply(str));
     }
 }
 

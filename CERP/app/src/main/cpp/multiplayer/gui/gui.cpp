@@ -154,7 +154,7 @@ bool UI::initialize()
     }
     else
     {
-        d_label1 = new Label(cryptor::create("RAZX").decrypt(), ImColor(1.0f, 1.0f, 1.0f), true, UISettings::fontSize() / 2.5);
+        d_label1 = new Label(cryptor::create("BREVOMOBILE").decrypt(), ImColor(1.0f, 1.0f, 1.0f), true, UISettings::fontSize() / 2.5);
         this->addChild(d_label1);
         d_label1->setPosition(ImVec2(3.0, 3.0));
     }
@@ -503,7 +503,7 @@ void UI::ShowSpeed(){
     if (pJavaWrapper) pJavaWrapper->UpdateSpeedInfo(i_speed, m_fuel, bHealth, bMeliage, bEngine, bLights, 0, bDoor);
 }
 
-// ------------------------------------------------------------------ Razx HUD (Android buttons)
+// ------------------------------------------------------------------ BrevoMobile HUD (Android buttons)
 #include <jni.h>
 
 // MIC button: on = talking (sends the sampvoice key while on)

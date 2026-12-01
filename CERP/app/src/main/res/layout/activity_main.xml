@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Razx Mobile RP home: animated city, logo + quick buttons on the left, account + music top-left,
+<!-- BrevoMobile RP home: animated city, logo + quick buttons on the left, account + music top-left,
      settings top-right, live server card + big PLAY bottom-right, rotating tips bottom-left -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FF07070C">
 
-    <com.razxmobile.launcher.util.RazxBackgroundView
+    <com.razxmobile.launcher.util.BrevoMobileBackgroundView
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
     <View
         android:layout_width="600dp"
         android:layout_height="match_parent"
-        android:background="@drawable/razx_scrim_left" />
+        android:background="@drawable/brevomobile_scrim_left" />
 
     <!-- top-left: music + account -->
     <LinearLayout
@@ -25,10 +25,10 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <com.razxmobile.launcher.util.RazxMusicButton
+        <com.razxmobile.launcher.util.BrevoMobileMusicButton
             android:layout_width="46dp"
             android:layout_height="46dp"
-            android:background="@drawable/razx_icon_btn"
+            android:background="@drawable/brevomobile_icon_btn"
             android:padding="11dp" />
 
         <LinearLayout
@@ -36,7 +36,7 @@
             android:layout_width="wrap_content"
             android:layout_height="46dp"
             android:layout_marginStart="10dp"
-            android:background="@drawable/razx_chip"
+            android:background="@drawable/brevomobile_chip"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
@@ -48,7 +48,7 @@
                 android:layout_width="26dp"
                 android:layout_height="26dp"
                 android:contentDescription="@null"
-                android:src="@drawable/ic_razx_logo" />
+                android:src="@drawable/ic_brevomobile_logo" />
 
             <TextView
                 android:id="@+id/em_main_account_text"
@@ -73,7 +73,7 @@
         android:layout_gravity="top|end"
         android:layout_marginTop="18dp"
         android:layout_marginEnd="22dp"
-        android:background="@drawable/razx_icon_btn"
+        android:background="@drawable/brevomobile_icon_btn"
         android:drawableStart="@drawable/em_ic_settings"
         android:drawablePadding="10dp"
         android:drawableTint="#FFF4F2F7"
@@ -128,9 +128,9 @@
                 android:id="@+id/em_main_discord"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:background="@drawable/razx_chip"
+                android:background="@drawable/brevomobile_chip"
                 android:clickable="true"
-                android:drawableStart="@drawable/razx_ic_discord"
+                android:drawableStart="@drawable/brevomobile_ic_discord"
                 android:drawablePadding="8dp"
                 android:focusable="true"
                 android:fontFamily="@font/montserrat_bold"
@@ -146,9 +146,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:layout_marginStart="8dp"
-                android:background="@drawable/razx_chip"
+                android:background="@drawable/brevomobile_chip"
                 android:clickable="true"
-                android:drawableStart="@drawable/razx_ic_rules"
+                android:drawableStart="@drawable/brevomobile_ic_rules"
                 android:drawablePadding="8dp"
                 android:focusable="true"
                 android:fontFamily="@font/montserrat_bold"
@@ -164,9 +164,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:layout_marginStart="8dp"
-                android:background="@drawable/razx_chip"
+                android:background="@drawable/brevomobile_chip"
                 android:clickable="true"
-                android:drawableStart="@drawable/razx_ic_support"
+                android:drawableStart="@drawable/brevomobile_ic_support"
                 android:drawablePadding="8dp"
                 android:focusable="true"
                 android:fontFamily="@font/montserrat_bold"
@@ -193,7 +193,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            android:background="@drawable/razx_chip"
+            android:background="@drawable/brevomobile_chip"
             android:fontFamily="@font/roboto_regular"
             android:padding="12dp"
             android:text="Game files are not installed yet. Tap Play to download them."
@@ -206,7 +206,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            android:background="@drawable/razx_chip"
+            android:background="@drawable/brevomobile_chip"
             android:clickable="true"
             android:focusable="true"
             android:orientation="vertical"
@@ -225,7 +225,7 @@
                     android:id="@+id/em_main_server_dot"
                     android:layout_width="10dp"
                     android:layout_height="10dp"
-                    android:background="@drawable/razx_dot_on" />
+                    android:background="@drawable/brevomobile_dot_on" />
 
                 <TextView
                     android:id="@+id/em_main_server_name"
@@ -310,7 +310,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:drawableStart="@drawable/razx_ic_check"
+            android:drawableStart="@drawable/brevomobile_ic_check"
             android:drawablePadding="8dp"
             android:drawableTint="#FFFF7A3D"
             android:fontFamily="@font/roboto_regular"

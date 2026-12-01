@@ -1,29 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Razx Mobile RP sign up / log in: animated city, brand + benefits on the left, glass account panel on the right -->
+<!-- BrevoMobile RP sign up / log in: animated city, brand + benefits on the left, glass account panel on the right -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FF07070C">
 
-    <com.razxmobile.launcher.util.RazxBackgroundView
+    <com.razxmobile.launcher.util.BrevoMobileBackgroundView
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/razx_scrim_left" />
+        android:background="@drawable/brevomobile_scrim_left" />
 
     <!-- left: brand + why make an account -->
     <LinearLayout
         android:layout_width="350dp"
         android:layout_height="wrap_content"
-        android:layout_gravity="start|center_vertical"
-        android:layout_marginStart="40dp"
+        android:layout_gravity="start|top"
+        android:layout_marginStart="76dp"
+        android:layout_marginTop="34dp"
         android:orientation="vertical">
 
         <ImageView
-            android:layout_width="250dp"
+            android:layout_width="155dp"
             android:layout_height="wrap_content"
             android:adjustViewBounds="true"
             android:contentDescription="Brevo Mobile"
@@ -38,7 +39,7 @@
             android:fontFamily="@font/montserrat_black"
             android:text="YOUR CITY IS WAITING"
             android:textColor="#FFF4F2F7"
-            android:textSize="18sp"
+            android:textSize="15sp"
             android:textStyle="bold|italic" />
 
         <LinearLayout
@@ -52,10 +53,10 @@
             <ImageView
                 android:layout_width="38dp"
                 android:layout_height="38dp"
-                android:background="@drawable/razx_seg_indicator"
+                android:background="@drawable/brevomobile_seg_indicator"
                 android:contentDescription="@null"
                 android:padding="9dp"
-                android:src="@drawable/razx_ic_cloud" />
+                android:src="@drawable/brevomobile_ic_cloud" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -93,10 +94,10 @@
             <ImageView
                 android:layout_width="38dp"
                 android:layout_height="38dp"
-                android:background="@drawable/razx_seg_indicator"
+                android:background="@drawable/brevomobile_seg_indicator"
                 android:contentDescription="@null"
                 android:padding="9dp"
-                android:src="@drawable/razx_ic_phone" />
+                android:src="@drawable/brevomobile_ic_phone" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -134,10 +135,10 @@
             <ImageView
                 android:layout_width="38dp"
                 android:layout_height="38dp"
-                android:background="@drawable/razx_seg_indicator"
+                android:background="@drawable/brevomobile_seg_indicator"
                 android:contentDescription="@null"
                 android:padding="9dp"
-                android:src="@drawable/razx_ic_users" />
+                android:src="@drawable/brevomobile_ic_users" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -165,13 +166,40 @@
         </LinearLayout>
     </LinearLayout>
 
-    <com.razxmobile.launcher.util.RazxMusicButton
+    <com.razxmobile.launcher.util.BrevoMobileMusicButton
         android:layout_width="44dp"
         android:layout_height="44dp"
         android:layout_gravity="top|start"
         android:layout_margin="16dp"
-        android:background="@drawable/razx_icon_btn"
+        android:background="@drawable/brevomobile_icon_btn"
         android:padding="10dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/montserrat_black"
+            android:text="Welcome to Brevo Mobile"
+            android:textColor="#FFF4F2F7"
+            android:textSize="23sp"
+            android:textStyle="bold|italic" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/roboto_regular"
+            android:text="Sign in with Google or e-mail, or continue as a guest."
+            android:textColor="#FFE0DDE7"
+            android:textSize="13sp" />
+    </LinearLayout>
 
     <!-- right: account panel -->
     <ScrollView
@@ -179,6 +207,8 @@
         android:layout_height="match_parent"
         android:layout_gravity="end"
         android:layout_marginEnd="30dp"
+        android:layout_marginTop="76dp"
+        android:layout_marginBottom="8dp"
         android:fillViewport="true"
         android:overScrollMode="never"
         android:scrollbars="none">
@@ -194,7 +224,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:background="@drawable/razx_panel"
+                android:background="@drawable/brevomobile_panel"
                 android:orientation="vertical"
                 android:padding="20dp">
 
@@ -203,14 +233,14 @@
                     android:id="@+id/em_auth_tabs"
                     android:layout_width="match_parent"
                     android:layout_height="46dp"
-                    android:background="@drawable/razx_seg_bg"
+                    android:background="@drawable/brevomobile_seg_bg"
                     android:padding="4dp">
 
                     <View
                         android:id="@+id/em_auth_indicator"
                         android:layout_width="160dp"
                         android:layout_height="match_parent"
-                        android:background="@drawable/razx_seg_indicator" />
+                        android:background="@drawable/brevomobile_seg_indicator" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -276,7 +306,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="14dp"
-                    android:background="@drawable/razx_field"
+                    android:background="@drawable/brevomobile_field"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingStart="12dp"
@@ -291,7 +321,7 @@
 
                     <EditText
                         android:id="@+id/em_auth_email"
-                        style="@style/Razx.Field"
+                        style="@style/BrevoMobile.Field"
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:autofillHints="emailAddress"
@@ -304,7 +334,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:contentDescription="E-mail looks good"
-                        android:src="@drawable/razx_ic_check"
+                        android:src="@drawable/brevomobile_ic_check"
                         android:tint="#FF2EE59D"
                         android:visibility="invisible" />
                 </LinearLayout>
@@ -315,7 +345,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/razx_field"
+                    android:background="@drawable/brevomobile_field"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingStart="12dp"
@@ -330,7 +360,7 @@
 
                     <EditText
                         android:id="@+id/em_auth_password"
-                        style="@style/Razx.Field"
+                        style="@style/BrevoMobile.Field"
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:autofillHints="password"
@@ -360,10 +390,10 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <View android:id="@+id/em_auth_s1" android:layout_width="0dp" android:layout_height="4dp" android:layout_weight="1" android:background="@drawable/razx_bar" android:backgroundTint="#1FFFFFFF" />
-                    <View android:id="@+id/em_auth_s2" android:layout_width="0dp" android:layout_height="4dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/razx_bar" android:backgroundTint="#1FFFFFFF" />
-                    <View android:id="@+id/em_auth_s3" android:layout_width="0dp" android:layout_height="4dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/razx_bar" android:backgroundTint="#1FFFFFFF" />
-                    <View android:id="@+id/em_auth_s4" android:layout_width="0dp" android:layout_height="4dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/razx_bar" android:backgroundTint="#1FFFFFFF" />
+                    <View android:id="@+id/em_auth_s1" android:layout_width="0dp" android:layout_height="4dp" android:layout_weight="1" android:background="@drawable/brevomobile_bar" android:backgroundTint="#1FFFFFFF" />
+                    <View android:id="@+id/em_auth_s2" android:layout_width="0dp" android:layout_height="4dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/brevomobile_bar" android:backgroundTint="#1FFFFFFF" />
+                    <View android:id="@+id/em_auth_s3" android:layout_width="0dp" android:layout_height="4dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/brevomobile_bar" android:backgroundTint="#1FFFFFFF" />
+                    <View android:id="@+id/em_auth_s4" android:layout_width="0dp" android:layout_height="4dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/brevomobile_bar" android:backgroundTint="#1FFFFFFF" />
 
                     <TextView
                         android:id="@+id/em_auth_strength_label"
@@ -382,7 +412,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/razx_field"
+                    android:background="@drawable/brevomobile_field"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingStart="12dp"
@@ -397,7 +427,7 @@
 
                     <EditText
                         android:id="@+id/em_auth_confirm"
-                        style="@style/Razx.Field"
+                        style="@style/BrevoMobile.Field"
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:hint="Repeat password"
@@ -409,7 +439,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:contentDescription="@null"
-                        android:src="@drawable/razx_ic_check"
+                        android:src="@drawable/brevomobile_ic_check"
                         android:tint="#FF2EE59D"
                         android:visibility="invisible" />
                 </LinearLayout>
@@ -487,7 +517,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:drawableStart="@drawable/razx_ic_x"
+                    android:drawableStart="@drawable/brevomobile_ic_x"
                     android:drawablePadding="8dp"
                     android:drawableTint="#FFFF4D6D"
                     android:fontFamily="@font/roboto_medium"
@@ -526,6 +556,38 @@
                         android:indeterminateTint="#FFFFFFFF"
                         android:visibility="gone" />
                 </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
+
+                    <Button
+                        android:id="@+id/em_auth_google"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:background="@drawable/auth_google_button"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:stateListAnimator="@null"
+                        android:text="Continue with Google"
+                        android:textAllCaps="false"
+                        android:textColor="#FF171717"
+                        android:textSize="15sp" />
+
+                    <Button
+                        android:id="@+id/em_auth_guest"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/brevomobile_field"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:stateListAnimator="@null"
+                        android:text="Continue as guest"
+                        android:textAllCaps="false"
+                        android:textColor="#FFF4F2F7"
+                        android:textSize="14sp" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/em_auth_switch"

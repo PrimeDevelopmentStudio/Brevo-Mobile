@@ -1,0 +1,1980 @@
+{
+ "name": "BREVOMOBILE RP",
+ "version": "Version 1.0 | Official Roleplay Regulations",
+ "notice": [
+  "Every player joining BREVOMOBILE RP must read, understand, and follow these rules. These regulations are established to maintain realistic roleplay, fair gameplay, discipline, and a respectful community.",
+  "The administration has the authority to investigate violations and issue punishments according to the severity of the offense.",
+  "Claiming that you were unaware of a rule will not be accepted as a valid defense."
+ ],
+ "sections": [
+  {
+   "id": "01",
+   "title": "General Rules Of The Game",
+   "items": [
+    {
+     "code": "1.1",
+     "title": "Respect Towards Players",
+     "text": "Every player must maintain respectful behavior towards other players. Harassment, discrimination, threats, and intentional provocation are prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "Verbal Warning",
+       "level": "warn"
+      },
+      {
+       "label": "Second Offense",
+       "value": "30–60 Minutes Mute",
+       "level": "mute"
+      },
+      {
+       "label": "Third Offense",
+       "value": "1–3 Days Ban",
+       "level": "ban"
+      },
+      {
+       "label": "Severe Cases",
+       "value": "7–30 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "1.2",
+     "title": "Cheating and Unauthorized Modifications",
+     "text": "Using hacks, cheats, injectors, scripts, modified clients, or any unauthorized software to gain an unfair advantage is strictly prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Confirmed Offense",
+       "value": "30 Days Ban",
+       "level": "ban"
+      },
+      {
+       "label": "Repeated Offense",
+       "value": "90 Days Ban",
+       "level": "ban"
+      },
+      {
+       "label": "Severe or Deliberate Cheating",
+       "value": "Permanent Ban",
+       "level": "perm"
+      }
+     ]
+    },
+    {
+     "code": "1.3",
+     "title": "Bug and Glitch Exploitation",
+     "text": "Players must not intentionally exploit bugs, glitches, or unintended game mechanics to obtain money, weapons, vehicles, properties, or other advantages. Players who discover a bug must report it to the administration.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Minor Exploitation",
+       "value": "60 Minutes Jail + Warning",
+       "level": "jail"
+      },
+      {
+       "label": "Repeated Exploitation",
+       "value": "1–7 Days Ban",
+       "level": "ban"
+      },
+      {
+       "label": "Serious Financial Exploitation",
+       "value": "15–30 Days Ban and removal of illegally obtained benefits",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "1.4",
+     "title": "Advertising",
+     "text": "Advertising other servers, Discord communities, websites, or external services without permission is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "60 Minutes Mute",
+       "level": "mute"
+      },
+      {
+       "label": "Second Offense",
+       "value": "1 Day Ban",
+       "level": "ban"
+      },
+      {
+       "label": "Repeated Offense",
+       "value": "7 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "1.5",
+     "title": "Impersonation",
+     "text": "Impersonating administrators, developers, official organizations, or other players to deceive the community is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "1–3 Days Ban",
+       "level": "ban"
+      },
+      {
+       "label": "Serious Impersonation",
+       "value": "7–30 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "1.6",
+     "title": "Account Abuse",
+     "text": "Using multiple accounts to avoid punishments, manipulate events, transfer unauthorized advantages, or exploit server systems is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "7 Days Ban",
+       "level": "ban"
+      },
+      {
+       "label": "Repeated Offense",
+       "value": "30 Days Ban",
+       "level": "ban"
+      },
+      {
+       "label": "Serious Abuse",
+       "value": "Permanent Ban",
+       "level": "perm"
+      }
+     ]
+    },
+    {
+     "code": "1.7",
+     "title": "Inappropriate Names",
+     "text": "Players must use appropriate character names that follow the server's naming standards.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "Name Change Request",
+       "level": "warn"
+      },
+      {
+       "label": "Refusal to Change",
+       "value": "Kick",
+       "level": "warn"
+      },
+      {
+       "label": "Repeated Violation",
+       "value": "1 Day Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "1.8",
+     "title": "Disrupting Server Activities",
+     "text": "Intentionally disturbing events, official activities, roleplay situations, or administrative operations is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "Warning",
+       "level": "warn"
+      },
+      {
+       "label": "Second Offense",
+       "value": "60 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Repeated Offense",
+       "value": "1–3 Days Ban",
+       "level": "ban"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "title": "Rules For Submitting Complaints",
+   "items": [
+    {
+     "code": "2.1",
+     "title": "Valid Evidence",
+     "text": "Every complaint must contain clear and relevant evidence, such as screenshots, recordings, or other accepted proof.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Fabricated evidence",
+       "value": "7–30 Days Ban depending on severity",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "2.2",
+     "title": "False Complaints",
+     "text": "Submitting complaints with knowingly false information to get another player punished is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "Official Warning",
+       "level": "warn"
+      },
+      {
+       "label": "Second Offense",
+       "value": "1–3 Days Ban",
+       "level": "ban"
+      },
+      {
+       "label": "Repeated Offense",
+       "value": "7 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "2.3",
+     "title": "Editing Evidence",
+     "text": "Players must not manipulate, edit, or alter evidence to change the meaning of an incident.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "7–30 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "2.4",
+     "title": "Complaint Spam",
+     "text": "Repeatedly submitting the same complaint without new evidence or a valid reason is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "Warning",
+       "level": "warn"
+      },
+      {
+       "label": "Second Offense",
+       "value": "30 Minutes Mute",
+       "level": "mute"
+      },
+      {
+       "label": "Repeated Offense",
+       "value": "1 Day Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "2.5",
+     "title": "Respecting Investigations",
+     "text": "Players must cooperate with complaint investigators and avoid threatening, insulting, or pressuring administrators.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "Warning",
+       "level": "warn"
+      },
+      {
+       "label": "Second Offense",
+       "value": "60 Minutes Mute",
+       "level": "mute"
+      },
+      {
+       "label": "Severe Cases",
+       "value": "1–3 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "2.6",
+     "title": "Evidence Deadline",
+     "text": "Complaints must be submitted within the officially announced reporting period. Evidence submitted after the deadline may be rejected unless an exception is approved.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "No direct punishment for late submissions; complaints may be closed as invalid",
+       "level": "warn"
+      }
+     ]
+    },
+    {
+     "code": "2.7",
+     "title": "Public Accusations",
+     "text": "Players must not publicly accuse others of rule violations without sufficient evidence. Use the official complaint system.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "Warning",
+       "level": "warn"
+      },
+      {
+       "label": "Repeated Offense",
+       "value": "1 Day Ban",
+       "level": "ban"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "title": "Green Zone Rules",
+   "items": [
+    {
+     "code": "3.1",
+     "title": "Attacking in Green Zones",
+     "text": "Attacking, shooting, punching, or killing players inside designated Green Zones is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "120 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Second Offense",
+       "value": "1 Day Ban",
+       "level": "ban"
+      },
+      {
+       "label": "Third Offense",
+       "value": "3 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "3.2",
+     "title": "Robbery in Green Zones",
+     "text": "Robbing, kidnapping, threatening, or forcing players to transfer money inside Green Zones is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "120–180 Minutes Jail + Warning",
+       "level": "jail"
+      },
+      {
+       "label": "Repeated violations",
+       "value": "3–7 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "3.3",
+     "title": "Vehicle Abuse",
+     "text": "Using vehicles to intentionally run over, injure, or block players inside Green Zones is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "120 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Second Offense",
+       "value": "1 Day Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "3.4",
+     "title": "Provoking Players",
+     "text": "Intentionally provoking fights or encouraging violence inside Green Zones is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "60–120 Minutes Jail",
+       "level": "jail"
+      }
+     ]
+    },
+    {
+     "code": "3.5",
+     "title": "Escaping Into Green Zones",
+     "text": "Players must not enter a Green Zone solely to escape an ongoing criminal, police, or hostile roleplay situation.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "120 Minutes Jail + Warning",
+       "level": "jail"
+      }
+     ]
+    },
+    {
+     "code": "3.6",
+     "title": "Weapon Restrictions",
+     "text": "Using weapons or initiating combat inside Green Zones is prohibited unless an officially authorized event permits it.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "120 Minutes Jail",
+       "level": "jail"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "title": "Roleplay (RP) Rules",
+   "items": [
+    {
+     "code": "4.1",
+     "title": "Metagaming (MG)",
+     "text": "Metagaming means using information obtained outside the game within an in-character situation.",
+     "example": "Learning someone's location through Discord and using that information inside the game.",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "60 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Second Offense",
+       "value": "120 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Third Offense",
+       "value": "1–3 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "4.2",
+     "title": "Powergaming (PG)",
+     "text": "Powergaming means performing unrealistic actions or forcing outcomes on another player without giving them a reasonable opportunity to respond.",
+     "example": "Instantly defeating or restraining another player without allowing any interaction.",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "60–120 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Repeated violations",
+       "value": "1–3 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "4.3",
+     "title": "Deathmatching (DM)",
+     "text": "Attacking or killing another player without a valid roleplay reason is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "120 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Second Offense",
+       "value": "180 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Third Offense",
+       "value": "1–3 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "4.4",
+     "title": "Vehicle Deathmatching (VDM)",
+     "text": "Intentionally using a vehicle to injure or kill players without a valid roleplay reason is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "120–180 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Repeated violations",
+       "value": "3 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "4.5",
+     "title": "Revenge Killing (RK)",
+     "text": "Returning to kill a player who killed your character in the same roleplay situation is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "120 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Repeated violations",
+       "value": "1–3 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "4.6",
+     "title": "Non-Roleplay (Non-RP)",
+     "text": "Performing unrealistic actions that break the immersion of the roleplay environment is prohibited.",
+     "example": "Driving a damaged vehicle unrealistically or ignoring serious injuries.",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "Warning",
+       "level": "warn"
+      },
+      {
+       "label": "Second Offense",
+       "value": "60 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Third Offense",
+       "value": "120 Minutes Jail",
+       "level": "jail"
+      }
+     ]
+    },
+    {
+     "code": "4.7",
+     "title": "Fear Roleplay (FearRP)",
+     "text": "Players must value their character's life when facing a serious threat. Ignoring a credible life-threatening situation without a reasonable roleplay explanation is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "60–120 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Repeated violations",
+       "value": "1–3 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "4.8",
+     "title": "Combat Logging",
+     "text": "Disconnecting intentionally to escape arrest, robbery, death, or an active roleplay situation is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "120 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Second Offense",
+       "value": "1 Day Ban",
+       "level": "ban"
+      },
+      {
+       "label": "Third Offense",
+       "value": "3–7 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "4.9",
+     "title": "New Life Rule (NLR)",
+     "text": "After a character death covered by NLR, the player must not return to the same incident or use prohibited memories from that situation.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "60–120 Minutes Jail",
+       "level": "jail"
+      }
+     ]
+    },
+    {
+     "code": "4.10",
+     "title": "Revenge Through Alternate Accounts",
+     "text": "Using another account to continue a conflict after death or punishment is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "7–30 Days Ban",
+       "level": "ban"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "title": "Rules For Leaders And Deputies",
+   "items": [
+    {
+     "code": "5.1",
+     "title": "Leadership Responsibility",
+     "text": "Every leader is responsible for maintaining discipline, activity, and proper management within their organization.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "Official Warning or Leadership Warning",
+       "level": "org"
+      }
+     ]
+    },
+    {
+     "code": "5.2",
+     "title": "Unfair Promotions",
+     "text": "Promoting members without meeting the required organizational criteria is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "Promotion Reversal + Warning",
+       "level": "org"
+      },
+      {
+       "label": "Repeated Offense",
+       "value": "Leadership Strike",
+       "level": "org"
+      },
+      {
+       "label": "Serious Abuse",
+       "value": "Leadership Removal",
+       "level": "org"
+      }
+     ]
+    },
+    {
+     "code": "5.3",
+     "title": "Abuse of Authority",
+     "text": "Leaders and deputies must not threaten, harass, exploit, or unfairly punish organizational members.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "Leadership Strike or Removal",
+       "level": "org"
+      }
+     ]
+    },
+    {
+     "code": "5.4",
+     "title": "Unauthorized Dismissals",
+     "text": "Removing members without a valid organizational reason or in violation of organizational procedures is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "Leadership Warning or Strike",
+       "level": "org"
+      }
+     ]
+    },
+    {
+     "code": "5.5",
+     "title": "Organizational Funds",
+     "text": "Misusing, stealing, or manipulating organizational funds for personal benefit is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "Leadership Removal + 7–30 Days Ban where applicable",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "5.6",
+     "title": "Inactivity",
+     "text": "Leaders must fulfill their activity requirements and notify the administration when they cannot remain active.",
+     "example": "",
+     "punish": [
+      {
+       "label": "First Offense",
+       "value": "Official Warning",
+       "level": "warn"
+      },
+      {
+       "label": "Second Offense",
+       "value": "Leadership Strike",
+       "level": "org"
+      },
+      {
+       "label": "Continued Inactivity",
+       "value": "Leadership Removal",
+       "level": "org"
+      }
+     ]
+    },
+    {
+     "code": "5.7",
+     "title": "Recruitment Abuse",
+     "text": "Leaders must not force, threaten, or deceive players into joining their organization.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "Warning or Leadership Strike",
+       "level": "org"
+      }
+     ]
+    },
+    {
+     "code": "5.8",
+     "title": "Confidential Information",
+     "text": "Sharing confidential organizational or administrative information without authorization is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "Leadership Strike or 3–14 Days Ban depending on severity",
+       "level": "ban"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "title": "General Rules Of State Organizations",
+   "items": [
+    {
+     "code": "6.1",
+     "title": "Organizational Discipline",
+     "text": "All members must follow their organization's hierarchy and legitimate instructions.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "Verbal Warning or Organizational Warning",
+       "level": "org"
+      }
+     ]
+    },
+    {
+     "code": "6.2",
+     "title": "Uniform Regulations",
+     "text": "Members must wear the required organizational uniform during official duties when applicable.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "Warning or organizational disciplinary action",
+       "level": "org"
+      }
+     ]
+    },
+    {
+     "code": "6.3",
+     "title": "Vehicle Misuse",
+     "text": "Government vehicles must only be used for authorized organizational activities.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "60–120 Minutes Jail and organizational warning",
+       "level": "jail"
+      }
+     ]
+    },
+    {
+     "code": "6.4",
+     "title": "Abuse of Government Authority",
+     "text": "Using government privileges, weapons, or commands for personal benefits is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "1–7 Days Ban + Organizational Removal where applicable",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "6.5",
+     "title": "Corruption and Bribery",
+     "text": "Accepting unauthorized payments or favors in exchange for official privileges is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "3–14 Days Ban + Removal from the organization",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "6.6",
+     "title": "Duty Requirements",
+     "text": "Members must fulfill their required duties and attend mandatory organizational activities.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "Organizational Warning, Strike, or Removal",
+       "level": "org"
+      }
+     ]
+    },
+    {
+     "code": "6.7",
+     "title": "Confidentiality",
+     "text": "Sharing confidential government information with unauthorized individuals is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "3–14 Days Ban depending on severity",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "6.8",
+     "title": "Weapon Misuse",
+     "text": "Government-issued weapons must not be used for personal conflicts or unauthorized activities.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "120 Minutes Jail + Organizational Warning",
+       "level": "jail"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "title": "Family And Gang Rules",
+   "items": [
+    {
+     "code": "7.1",
+     "title": "Family Discipline",
+     "text": "All family members must follow their leader's legitimate instructions and the official server regulations.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "Warning or Family Disciplinary Action",
+       "level": "org"
+      }
+     ]
+    },
+    {
+     "code": "7.2",
+     "title": "Unauthorized Attacks",
+     "text": "Attacking rival families without a valid roleplay situation or permitted event is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "120 Minutes Jail",
+       "level": "jail"
+      },
+      {
+       "label": "Repeated violations",
+       "value": "1–3 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "7.3",
+     "title": "Recruitment Abuse",
+     "text": "Threatening, harassing, or forcing players to join a family or gang is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "1–3 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "7.4",
+     "title": "Family Event Exploitation",
+     "text": "Using glitches, unauthorized assistance, or unfair methods during family events is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "Event Disqualification + 1–7 Days Ban",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "7.5",
+     "title": "Leadership Abuse",
+     "text": "Family leaders must not misuse their position to exploit members or manipulate family activities.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "Leadership Strike or Removal",
+       "level": "org"
+      }
+     ]
+    },
+    {
+     "code": "7.6",
+     "title": "Multiple Account Manipulation",
+     "text": "Using alternate accounts to influence family rankings, activities, or event results is prohibited.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Punishment",
+       "value": "7–30 Days Ban",
+       "level": "ban"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "title": "Rules Of Organization Events",
+   "items": [
+    {
+     "code": "8.1",
+     "title": "",
+     "text": "All participants must follow the official event schedule.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "8.2",
+     "title": "",
+     "text": "Unauthorized entry into restricted event areas is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "8.3",
+     "title": "",
+     "text": "Cheating, exploiting, or manipulating event mechanics is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "8.4",
+     "title": "",
+     "text": "Participants must follow organizer instructions.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "8.5",
+     "title": "",
+     "text": "Intentionally disrupting an event is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "8.6",
+     "title": "",
+     "text": "Using alternate accounts to manipulate participation or results is forbidden.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "8.7",
+     "title": "",
+     "text": "Participants must not attack competitors outside the permitted event conditions.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "8.8",
+     "title": "",
+     "text": "Event rewards must not be duplicated or manipulated.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "8.9",
+     "title": "",
+     "text": "Organizers must treat all participants fairly.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "8.10",
+     "title": "",
+     "text": "All disputes must be submitted through the official complaint system.",
+     "example": "",
+     "punish": []
+    }
+   ],
+   "punishTitle": "Punishments",
+   "punish": [
+    {
+     "label": "Minor Disruption",
+     "value": "Warning",
+     "level": "warn"
+    },
+    {
+     "label": "Repeated Disruption",
+     "value": "60–120 Minutes Jail",
+     "level": "jail"
+    },
+    {
+     "label": "Cheating",
+     "value": "7–30 Days Ban",
+     "level": "ban"
+    },
+    {
+     "label": "Serious Event Manipulation",
+     "value": "Permanent Event Disqualification and possible Permanent Ban",
+     "level": "ban"
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "title": "General OCG Rules",
+   "items": [
+    {
+     "code": "9.1",
+     "title": "",
+     "text": "All OCG participants must follow the official competition requirements.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "9.2",
+     "title": "",
+     "text": "Players must not use unauthorized assistance.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "9.3",
+     "title": "",
+     "text": "Manipulating match results is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "9.4",
+     "title": "",
+     "text": "Intentionally disrupting competition is forbidden.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "9.5",
+     "title": "",
+     "text": "Participants must respect the event organizers.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "9.6",
+     "title": "",
+     "text": "Using exploits to obtain unfair advantages is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "9.7",
+     "title": "",
+     "text": "Team cooperation must follow the official competition format.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "9.8",
+     "title": "",
+     "text": "Unauthorized substitutions or account sharing are prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "9.9",
+     "title": "",
+     "text": "Participants must follow the official scoring system.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "9.10",
+     "title": "",
+     "text": "False reporting of OCG results is prohibited.",
+     "example": "",
+     "punish": []
+    }
+   ],
+   "punishTitle": "Punishments",
+   "punish": [
+    {
+     "label": "First Minor Violation",
+     "value": "Warning",
+     "level": "warn"
+    },
+    {
+     "label": "Repeated Violation",
+     "value": "Event Disqualification",
+     "level": "org"
+    },
+    {
+     "label": "Exploitation",
+     "value": "3–7 Days Ban",
+     "level": "ban"
+    },
+    {
+     "label": "Match Manipulation",
+     "value": "7–30 Days Ban",
+     "level": "ban"
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "title": "Property War Rules",
+   "items": [
+    {
+     "code": "10.1",
+     "title": "",
+     "text": "Property Wars must be conducted within the officially designated area and schedule.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "10.2",
+     "title": "",
+     "text": "Participants must follow the event's entry requirements.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "10.3",
+     "title": "",
+     "text": "Exploiting inaccessible locations is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "10.4",
+     "title": "",
+     "text": "Using unauthorized modifications during the event is forbidden.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "10.5",
+     "title": "",
+     "text": "Manipulating property ownership through bugs is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "10.6",
+     "title": "",
+     "text": "Attacking players outside permitted event conditions is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "10.7",
+     "title": "",
+     "text": "Deliberately delaying the event is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "10.8",
+     "title": "",
+     "text": "Participants must follow the official event objectives.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "10.9",
+     "title": "",
+     "text": "Unauthorized cooperation between competing groups is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "10.10",
+     "title": "",
+     "text": "Event results must not be manipulated.",
+     "example": "",
+     "punish": []
+    }
+   ],
+   "punishTitle": "Punishments",
+   "punish": [
+    {
+     "label": "Minor Violation",
+     "value": "Warning",
+     "level": "warn"
+    },
+    {
+     "label": "Unauthorized Attack",
+     "value": "120 Minutes Jail",
+     "level": "jail"
+    },
+    {
+     "label": "Repeated Exploitation",
+     "value": "3–7 Days Ban",
+     "level": "ban"
+    },
+    {
+     "label": "Result Manipulation",
+     "value": "7–30 Days Ban",
+     "level": "ban"
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "title": "Battle For The VAN",
+   "items": [
+    {
+     "code": "11.1",
+     "title": "",
+     "text": "Participants must follow the official event instructions.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "11.2",
+     "title": "",
+     "text": "The designated event route and objective must be respected.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "11.3",
+     "title": "",
+     "text": "Using glitches to manipulate vehicle positions is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "11.4",
+     "title": "",
+     "text": "Unauthorized interference with participants is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "11.5",
+     "title": "",
+     "text": "Deliberately blocking the VAN to prevent event progress is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "11.6",
+     "title": "",
+     "text": "Using cheats or modified clients is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "11.7",
+     "title": "",
+     "text": "Participants must not manipulate the final result.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "11.8",
+     "title": "",
+     "text": "All event disputes must be reported with valid evidence.",
+     "example": "",
+     "punish": []
+    }
+   ],
+   "punishTitle": "Punishments",
+   "punish": [
+    {
+     "label": "First Minor Violation",
+     "value": "Warning",
+     "level": "warn"
+    },
+    {
+     "label": "Event Interference",
+     "value": "60–120 Minutes Jail",
+     "level": "jail"
+    },
+    {
+     "label": "Repeated Violation",
+     "value": "1–3 Days Ban",
+     "level": "ban"
+    },
+    {
+     "label": "Cheating",
+     "value": "30 Days Ban or Permanent Ban",
+     "level": "perm"
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "title": "Robbery And Crime Rules",
+   "items": [
+    {
+     "code": "12.1",
+     "title": "",
+     "text": "Every robbery must have a valid roleplay reason.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "12.2",
+     "title": "",
+     "text": "Players must follow the official robbery cooldowns.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "12.3",
+     "title": "",
+     "text": "Robberies inside Green Zones are prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "12.4",
+     "title": "",
+     "text": "Random kidnapping without following server requirements is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "12.5",
+     "title": "",
+     "text": "Using exploits to obtain money or items is forbidden.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "12.6",
+     "title": "",
+     "text": "Players must follow applicable hostage and robbery procedures.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "12.7",
+     "title": "",
+     "text": "Criminal activities must not be used to harass individual players.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "12.8",
+     "title": "",
+     "text": "Disconnecting during an active robbery to avoid consequences is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "12.9",
+     "title": "",
+     "text": "Unauthorized cooperation to manipulate robbery rewards is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "12.10",
+     "title": "",
+     "text": "Players must follow police and criminal roleplay procedures.",
+     "example": "",
+     "punish": []
+    }
+   ],
+   "punishTitle": "Punishments",
+   "punish": [
+    {
+     "label": "Minor Robbery Violation",
+     "value": "60–120 Minutes Jail",
+     "level": "jail"
+    },
+    {
+     "label": "Repeated Violations",
+     "value": "1–3 Days Ban",
+     "level": "ban"
+    },
+    {
+     "label": "Serious Exploitation",
+     "value": "7–30 Days Ban",
+     "level": "ban"
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "title": "Vehicle And Driving Rules",
+   "items": [
+    {
+     "code": "13.1",
+     "title": "",
+     "text": "Intentional VDM is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "13.2",
+     "title": "",
+     "text": "Reckless driving that deliberately disrupts roleplay is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "13.3",
+     "title": "",
+     "text": "Blocking important entrances and roads intentionally is forbidden.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "13.4",
+     "title": "",
+     "text": "Vehicle exploits are prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "13.5",
+     "title": "",
+     "text": "Unauthorized vehicle modifications are forbidden.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "13.6",
+     "title": "",
+     "text": "Emergency vehicles must be used according to organizational regulations.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "13.7",
+     "title": "",
+     "text": "Players must not use vehicles to escape punishment through glitches.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "13.8",
+     "title": "",
+     "text": "Vehicle theft must follow official roleplay procedures.",
+     "example": "",
+     "punish": []
+    }
+   ],
+   "punishTitle": "Punishments",
+   "punish": [
+    {
+     "label": "Minor Violation",
+     "value": "Warning",
+     "level": "warn"
+    },
+    {
+     "label": "Reckless Driving",
+     "value": "30–60 Minutes Jail",
+     "level": "jail"
+    },
+    {
+     "label": "Intentional VDM",
+     "value": "120–180 Minutes Jail",
+     "level": "jail"
+    },
+    {
+     "label": "Repeated Abuse",
+     "value": "1–7 Days Ban",
+     "level": "ban"
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "title": "Administrative Rules",
+   "items": [
+    {
+     "code": "14.1",
+     "title": "",
+     "text": "Administrators must treat all players equally.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "14.2",
+     "title": "",
+     "text": "Staff members must not abuse administrative commands.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "14.3",
+     "title": "",
+     "text": "Administrators must not issue punishments without sufficient grounds.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "14.4",
+     "title": "",
+     "text": "Staff members must maintain professional communication.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "14.5",
+     "title": "",
+     "text": "Administrators must not leak confidential information.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "14.6",
+     "title": "",
+     "text": "Favoritism is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "14.7",
+     "title": "",
+     "text": "Administrators must follow the staff hierarchy.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "14.8",
+     "title": "",
+     "text": "Staff members must not interfere with roleplay without a valid reason.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "14.9",
+     "title": "",
+     "text": "Administrative commands must only be used for official duties.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "14.10",
+     "title": "",
+     "text": "Staff members must not use their position for personal benefits.",
+     "example": "",
+     "punish": []
+    }
+   ],
+   "punishTitle": "Punishments for Staff Members",
+   "punish": [
+    {
+     "label": "Minor Misconduct",
+     "value": "Official Staff Warning",
+     "level": "org"
+    },
+    {
+     "label": "Repeated Misconduct",
+     "value": "Staff Strike",
+     "level": "org"
+    },
+    {
+     "label": "Abuse of Commands",
+     "value": "Temporary Suspension",
+     "level": "org"
+    },
+    {
+     "label": "Serious Abuse",
+     "value": "Removal from Staff",
+     "level": "org"
+    },
+    {
+     "label": "Corruption or Deliberate Exploitation",
+     "value": "Removal + Permanent Ban where justified",
+     "level": "ban"
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "title": "Account And Security Rules",
+   "items": [
+    {
+     "code": "15.1",
+     "title": "",
+     "text": "Players must protect their login credentials.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "15.2",
+     "title": "",
+     "text": "Account selling or trading is prohibited where restricted by server policy.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "15.3",
+     "title": "",
+     "text": "Ban evasion using alternate accounts is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "15.4",
+     "title": "",
+     "text": "Unauthorized account access is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "15.5",
+     "title": "",
+     "text": "Players must not exploit account recovery systems.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "15.6",
+     "title": "",
+     "text": "Impersonating another account holder is forbidden.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "15.7",
+     "title": "",
+     "text": "Sharing accounts to manipulate rankings or rewards is prohibited.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "15.8",
+     "title": "",
+     "text": "Suspected account theft must be reported immediately.",
+     "example": "",
+     "punish": []
+    }
+   ],
+   "punishTitle": "Punishments",
+   "punish": [
+    {
+     "label": "Account Manipulation",
+     "value": "3–7 Days Ban",
+     "level": "ban"
+    },
+    {
+     "label": "Ban Evasion",
+     "value": "7–30 Days Ban",
+     "level": "ban"
+    },
+    {
+     "label": "Account Theft or Fraud",
+     "value": "Permanent Ban where confirmed",
+     "level": "ban"
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "title": "Punishments And Penalties",
+   "intro": "The following punishment structure serves as the general enforcement framework.",
+   "items": [
+    {
+     "code": "W",
+     "title": "Warning",
+     "text": "Used for minor first-time violations.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Warning",
+       "value": "Minor first-time violation",
+       "level": "warn"
+      }
+     ]
+    },
+    {
+     "code": "J",
+     "title": "Jail",
+     "text": "Used for gameplay and roleplay violations.",
+     "example": "",
+     "punish": [
+      {
+       "label": "30 Minutes",
+       "value": "Minor violation",
+       "level": "jail"
+      },
+      {
+       "label": "60 Minutes",
+       "value": "Moderate violation",
+       "level": "jail"
+      },
+      {
+       "label": "120 Minutes",
+       "value": "Serious violation",
+       "level": "jail"
+      },
+      {
+       "label": "180 Minutes",
+       "value": "Major repeated violation",
+       "level": "jail"
+      }
+     ]
+    },
+    {
+     "code": "M",
+     "title": "Mute",
+     "text": "Used for inappropriate communication.",
+     "example": "",
+     "punish": [
+      {
+       "label": "15 Minutes",
+       "value": "Minor chat violation",
+       "level": "mute"
+      },
+      {
+       "label": "30 Minutes",
+       "value": "Repeated chat violation",
+       "level": "mute"
+      },
+      {
+       "label": "60 Minutes",
+       "value": "Serious verbal abuse",
+       "level": "mute"
+      },
+      {
+       "label": "120 Minutes",
+       "value": "Severe or repeated harassment",
+       "level": "mute"
+      }
+     ]
+    },
+    {
+     "code": "B",
+     "title": "Temporary Ban",
+     "text": "Used for serious or repeated violations.",
+     "example": "",
+     "punish": [
+      {
+       "label": "1 Day",
+       "value": "Repeated minor violations",
+       "level": "ban"
+      },
+      {
+       "label": "3 Days",
+       "value": "Moderate violations",
+       "level": "ban"
+      },
+      {
+       "label": "7 Days",
+       "value": "Serious violations",
+       "level": "ban"
+      },
+      {
+       "label": "14 Days",
+       "value": "Major violations",
+       "level": "ban"
+      },
+      {
+       "label": "30 Days",
+       "value": "Severe violations",
+       "level": "ban"
+      },
+      {
+       "label": "90 Days",
+       "value": "Extremely serious violations",
+       "level": "ban"
+      }
+     ]
+    },
+    {
+     "code": "P",
+     "title": "Permanent Ban",
+     "text": "May be issued for confirmed severe cheating, serious exploitation, repeated major offenses, or other violations that justify permanent removal.",
+     "example": "",
+     "punish": [
+      {
+       "label": "Permanent Ban",
+       "value": "Permanent removal from the server",
+       "level": "perm"
+      }
+     ]
+    },
+    {
+     "code": "A",
+     "title": "Additional Administrative Measures",
+     "text": "Depending on the violation, administration may also: remove illegally obtained money or items; reverse unauthorized promotions; remove organizational leadership; disqualify players from events; suspend staff permissions; restrict access to specific server features.",
+     "example": "",
+     "punish": []
+    },
+    {
+     "code": "!",
+     "title": "Important Punishment Policy",
+     "text": "",
+     "example": "",
+     "punish": [],
+     "list": [
+      "Punishments must be supported by valid evidence.",
+      "Repeated violations may receive increased penalties.",
+      "The administration may consider previous punishment history.",
+      "Minor first-time violations may receive a warning instead of a ban.",
+      "Serious violations may receive immediate temporary or permanent bans.",
+      "Players may appeal punishments through the official appeal system.",
+      "No administrator may issue punishment for personal reasons.",
+      "The Head Administration may review disputed punishment decisions."
+     ]
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "abbr": "RP",
+   "name": "Roleplay",
+   "meaning": "Acting as a character in a virtual world.",
+   "rule": ""
+  },
+  {
+   "abbr": "IC",
+   "name": "In Character",
+   "meaning": "Communication and actions performed as your character.",
+   "rule": ""
+  },
+  {
+   "abbr": "OOC",
+   "name": "Out of Character",
+   "meaning": "Communication outside the character's roleplay.",
+   "rule": ""
+  },
+  {
+   "abbr": "MG",
+   "name": "Metagaming",
+   "meaning": "Using outside information inside roleplay.",
+   "rule": "4.1"
+  },
+  {
+   "abbr": "PG",
+   "name": "Powergaming",
+   "meaning": "Forcing unrealistic actions or outcomes.",
+   "rule": "4.2"
+  },
+  {
+   "abbr": "DM",
+   "name": "Deathmatching",
+   "meaning": "Attacking without a valid RP reason.",
+   "rule": "4.3"
+  },
+  {
+   "abbr": "VDM",
+   "name": "Vehicle Deathmatching",
+   "meaning": "Using vehicles to attack players without a valid RP reason.",
+   "rule": "4.4"
+  },
+  {
+   "abbr": "RK",
+   "name": "Revenge Killing",
+   "meaning": "Returning to kill someone after being killed in the same situation.",
+   "rule": "4.5"
+  },
+  {
+   "abbr": "NLR",
+   "name": "New Life Rule",
+   "meaning": "Restrictions on returning to or remembering a previous death situation.",
+   "rule": "4.9"
+  },
+  {
+   "abbr": "FearRP",
+   "name": "Fear Roleplay",
+   "meaning": "Valuing your character's life when facing danger.",
+   "rule": "4.7"
+  },
+  {
+   "abbr": "Non-RP",
+   "name": "Non-Roleplay",
+   "meaning": "Unrealistic actions that break roleplay immersion.",
+   "rule": "4.6"
+  },
+  {
+   "abbr": "CL",
+   "name": "Combat Logging",
+   "meaning": "Disconnecting to avoid an active situation.",
+   "rule": "4.8"
+  },
+  {
+   "abbr": "CK",
+   "name": "Character Kill",
+   "meaning": "Permanent character death under server regulations.",
+   "rule": ""
+  },
+  {
+   "abbr": "PK",
+   "name": "Player Kill",
+   "meaning": "A character death without necessarily deleting the character's entire history.",
+   "rule": ""
+  },
+  {
+   "abbr": "AFK",
+   "name": "Away From Keyboard",
+   "meaning": "Being inactive or away from the game.",
+   "rule": ""
+  },
+  {
+   "abbr": "GZ",
+   "name": "Green Zone",
+   "meaning": "A designated safe area.",
+   "rule": "3.1"
+  },
+  {
+   "abbr": "OOC Abuse",
+   "name": "OOC Abuse",
+   "meaning": "Misusing out-of-character communication to harass or disrupt others.",
+   "rule": ""
+  },
+  {
+   "abbr": "Bait",
+   "name": "Baiting",
+   "meaning": "Intentionally provoking someone to trigger a reaction or rule violation.",
+   "rule": ""
+  },
+  {
+   "abbr": "AoM",
+   "name": "Abuse of Mechanics",
+   "meaning": "Using game systems in unintended ways to gain an advantage.",
+   "rule": "1.3"
+  }
+ ],
+ "final": [
+  "By entering BREVOMOBILE RP, every player agrees to follow the official rules and regulations.",
+  "The administration reserves the right to amend these rules when necessary. All updates will be communicated through official announcements."
+ ],
+ "motto": "PLAY FAIR. RESPECT EVERYONE. BUILD YOUR LEGACY.",
+ "tagline": "YOUR STORY. YOUR WORLD. YOUR LEGACY."
+}

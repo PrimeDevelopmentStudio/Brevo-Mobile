@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Razx Mobile RP tab: plain text, gold bar under the active tab -->
+<!-- BrevoMobile RP tab: plain text, gold bar under the active tab -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true">
         <layer-list>

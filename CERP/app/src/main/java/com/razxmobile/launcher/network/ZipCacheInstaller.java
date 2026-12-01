@@ -29,18 +29,18 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
 /**
- * Razx Mobile RP: installs the whole game cache from ONE zip file (e.g. a GitHub Release).
+ * BrevoMobile RP: installs the whole game cache from ONE zip file (e.g. a GitHub Release).
  *
  *  1. Reads the wanted cache version (Settings.CACHE_ZIP_VERSION, or cache.json if CACHE_INFO_URL is set).
  *  2. Same version already installed -> nothing to do, the game starts.
- *  3. Otherwise downloads the zip to RazxMobile/cache.zip.part (resumes after a lost connection),
- *     checks it, extracts everything into RazxMobile/, deletes the zip and saves the version.
+ *  3. Otherwise downloads the zip to BrevoMobile/cache.zip.part (resumes after a lost connection),
+ *     checks it, extracts everything into BrevoMobile/, deletes the zip and saves the version.
  *
  * Runs on its own thread; every Listener call comes from that thread (use runOnUiThread).
  */
 public class ZipCacheInstaller {
 
-    private static final String TAG = "RazxCache";
+    private static final String TAG = "BrevoMobileCache";
     private static final String VERSION_FILE = "cache_version.txt";
     private static final String PART_FILE = "cache.zip.part";
     private static final String PART_INFO_FILE = "cache.zip.part.info";
@@ -80,7 +80,7 @@ public class ZipCacheInstaller {
     }
 
     public void start() {
-        thread = new Thread(this::run, "RazxCacheInstaller");
+        thread = new Thread(this::run, "BrevoMobileCacheInstaller");
         thread.start();
     }
 
@@ -359,7 +359,7 @@ public class ZipCacheInstaller {
                 throw new FatalException("Not enough free space to unpack: need " + mb(totalBytes)
                         + " MB, phone has " + mb(free) + " MB free.");
 
-            String strip = commonRootFolder(entries);   // e.g. "Brilliant/" -> files go straight into RazxMobile/
+            String strip = commonRootFolder(entries);   // e.g. "Brilliant/" -> files go straight into BrevoMobile/
             String canonicalRoot = gameDir.getCanonicalPath() + File.separator;
 
             byte[] buf = new byte[64 * 1024];
@@ -375,7 +375,7 @@ public class ZipCacheInstaller {
                 if (name.isEmpty()) continue;
 
                 File out = new File(gameDir, name);
-                // never write outside RazxMobile/ ("../" in a bad zip)
+                // never write outside BrevoMobile/ ("../" in a bad zip)
                 if (!(out.getCanonicalPath() + (e.isDirectory() ? File.separator : "")).startsWith(canonicalRoot)
                         && !out.getCanonicalPath().equals(gameDir.getCanonicalPath()))
                     throw new IOException("Bad file name in the zip: " + e.getName());
@@ -462,7 +462,7 @@ public class ZipCacheInstaller {
         String name = k.substring(k.lastIndexOf('/') + 1);
         return name.endsWith(".log")
                 || name.equals("logcat.txt") || name.equals("log.txt") || name.equals("crash.txt")
-                || name.equals("java_crash.txt") || name.equals("razx_debug_log.txt")
+                || name.equals("java_crash.txt") || name.equals("brevomobile_debug_log.txt")
                 || name.equals("launcher_log.txt") || name.equals("svlog.txt");
     }
 

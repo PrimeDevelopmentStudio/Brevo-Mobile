@@ -16,13 +16,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Razx Mobile RP - launcher theme music.
- * Plays res/raw/razx_theme while any launcher screen (com.razxmobile.launcher.activity.*) is visible,
+ * BrevoMobile RP - launcher theme music.
+ * Plays res/raw/brevomobile_theme while any launcher screen (com.razxmobile.launcher.activity.*) is visible,
  * fades out when the game starts or the app goes to the background. The on/off choice is remembered.
  */
 public final class LauncherMusic implements Application.ActivityLifecycleCallbacks {
 
-    private static final String PREFS = "razx_launcher_music";
+    private static final String PREFS = "brevomobile_launcher_music";
     private static final String KEY_ON = "music_on";
     private static final float VOLUME = 0.55f;
     private static final String LAUNCHER_PKG = "com.razxmobile.launcher.activity.";
@@ -71,7 +71,7 @@ public final class LauncherMusic implements Application.ActivityLifecycleCallbac
         handler.removeCallbacksAndMessages(null);
         try {
             if (player == null) {
-                player = MediaPlayer.create(app, R.raw.razx_theme);
+                player = MediaPlayer.create(app, R.raw.brevomobile_theme);
                 if (player == null) return;
                 player.setAudioAttributes(new AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_GAME)

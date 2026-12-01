@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BrevoMobile RP: current launcher screen drifts left and fades -->
+<set xmlns:android="http://schemas.android.com/apk/res/android" android:interpolator="@android:anim/accelerate_interpolator" android:duration="280">
+    <translate android:fromXDelta="0" android:toXDelta="-6%" />
+    <alpha android:fromAlpha="1" android:toAlpha="0.2" />
+</set>

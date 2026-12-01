@@ -10,23 +10,23 @@ import android.widget.TextView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.razxmobile.game.R;
-import com.razxmobile.game.ui.razx.RazxHud;
-import com.razxmobile.game.ui.razx.RazxMenu;
-import com.razxmobile.game.ui.razx.RazxPhone;
-import com.razxmobile.game.ui.razx.RazxWheel;
+import com.razxmobile.game.ui.brevomobile.BrevoMobileHud;
+import com.razxmobile.game.ui.brevomobile.BrevoMobileMenu;
+import com.razxmobile.game.ui.brevomobile.BrevoMobilePhone;
+import com.razxmobile.game.ui.brevomobile.BrevoMobileWheel;
 
 import java.nio.charset.Charset;
 
 /**
  * Android HUD bridge. Native code calls these methods (through NvEventQueueActivity,
- * already on the UI thread); the Razx HUD (ui/razx/RazxHud) draws everything.
+ * already on the UI thread); the BrevoMobile HUD (ui/brevomobile/BrevoMobileHud) draws everything.
  * Native only sends values when they change (max 10x/s).
  */
 public class Hud {
 
     public Activity activity;
     public ConstraintLayout main_hud;
-    private RazxHud razx;
+    private BrevoMobileHud brevomobile;
     public ImageView hud_passenger_btn;
     private boolean isFirstShow = true;
 
@@ -35,12 +35,17 @@ public class Hud {
         main_hud = aactivity.findViewById(R.id.bhud_main);
         if (main_hud == null) return;
 
-        razx = new RazxHud(aactivity, main_hud, new RazxHud.Natives() {
-            @Override public void jump() { try { nativeRazxJump(); } catch (UnsatisfiedLinkError ignored) { } }
+        brevomobile = new BrevoMobileHud(aactivity, main_hud, new BrevoMobileHud.Natives() {
+            @Override public void jump() { try { nativeBrevoMobileJump(); } catch (UnsatisfiedLinkError ignored) { } }
             @Override public void voice(boolean on) { try { nativeVoice(on); } catch (UnsatisfiedLinkError ignored) { } }
             @Override public boolean voiceReady() { try { return nativeVoiceReady(); } catch (UnsatisfiedLinkError e) { return false; } }
             @Override public void chatToggle() { try { nativeChatToggle(); } catch (UnsatisfiedLinkError ignored) { } }
             @Override public void graphics(int level) { try { nativeGraphics(level); } catch (UnsatisfiedLinkError ignored) { } }
+            @Override public void screenshot() {
+                if (activity instanceof com.nvidia.devtech.NvEventQueueActivity) {
+                    ((com.nvidia.devtech.NvEventQueueActivity) activity).captureScreenshot();
+                }
+            }
         });
         // keep the action pop-up and the passenger button above the HUD views
         View popup = main_hud.findViewById(R.id.hud_action_popup);
@@ -62,28 +67,28 @@ public class Hud {
 
     public void UpdateHudInfo(int health, int armor, int weaponid, int ammo, int ammoinclip,
                               int money, int wanted, int eat, int drink, int bankMoney, int playerid) {
-        if (razx == null) return;
-        razx.update(health, armor, weaponid, ammo, ammoinclip, money, wanted, eat < 0 ? 0 : Math.min(eat, 100), bankMoney);
+        if (brevomobile == null) return;
+        brevomobile.update(health, armor, weaponid, ammo, ammoinclip, money, wanted, eat < 0 ? 0 : Math.min(eat, 100), bankMoney);
     }
 
     public void setPlayerIdentity(String name, int id) { }
 
     /** Radar rectangle in GTA screen pixels + GTA screen size. */
     public void updateRadarRect(float l, float t, float r, float b, float screenW, float screenH) {
-        if (razx == null) return;
+        if (brevomobile == null) return;
         if (screenW <= 0 || screenH <= 0 || r <= l || b <= t) return;
-        razx.setRadarRect(l, t, r, b, screenW, screenH);
+        brevomobile.setRadarRect(l, t, r, b, screenW, screenH);
     }
 
     /** "~em~ui|..." line from the gamemode (without the "~em~ui|" part). */
     public void onUiLine(String line) {
-        if (razx != null && line != null) razx.onLine(line);
+        if (brevomobile != null && line != null) brevomobile.onLine(line);
     }
 
     public void ShowHud() {
         if (main_hud == null) return;
         if (main_hud.getVisibility() != View.VISIBLE) main_hud.setVisibility(View.VISIBLE);
-        if (razx != null) razx.setShown(true);
+        if (brevomobile != null) brevomobile.setShown(true);
         if (isFirstShow) {
             isFirstShow = false;
             try {
@@ -96,13 +101,13 @@ public class Hud {
 
     public void HideHud() {
         if (main_hud != null && main_hud.getVisibility() != View.INVISIBLE) main_hud.setVisibility(View.INVISIBLE);
-        RazxWheel.close();
-        RazxMenu.close();
-        RazxPhone.close();
+        BrevoMobileWheel.close();
+        BrevoMobileMenu.close();
+        BrevoMobilePhone.close();
     }
 
     public void destroy() {
-        if (razx != null) razx.destroy();
+        if (brevomobile != null) brevomobile.destroy();
     }
 
     public void setWeaponVisibility(boolean visible) { }
@@ -114,7 +119,7 @@ public class Hud {
     public void updateAmmoOnReload(int newAmmoInClip, int totalAmmo) { }
 
     private native void nativePressPassengerSeat();
-    private native void nativeRazxJump();
+    private native void nativeBrevoMobileJump();
     private native void nativeVoice(boolean on);
     private native boolean nativeVoiceReady();
     private native void nativeChatToggle();

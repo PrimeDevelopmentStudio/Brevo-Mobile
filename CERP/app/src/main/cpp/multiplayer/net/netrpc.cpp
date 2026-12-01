@@ -31,7 +31,7 @@ void ProcessIncommingEvent(PLAYERID playerID, int iEventType,
 	uint32_t dwParam1, uint32_t dwParam2, uint32_t dwParam3);
 
 void DisableAutoAim();
-// Razx Mobile RP: hand the one-time launcher ticket to the server (verified by the gamemode against the launcher database).
+// BrevoMobile RP: hand the one-time launcher ticket to the server (verified by the gamemode against the launcher database).
 // Sent once per game start; the server rejects a ticket that was already used.
 static void SendLauncherTicket()
 {
@@ -57,7 +57,7 @@ static void SendLauncherTicket()
 	s_sent = true;
 }
 
-// Razx Mobile RP: character key + gender / age / region chosen in the launcher.
+// BrevoMobile RP: character key + gender / age / region chosen in the launcher.
 // The gamemode logs in (or registers) the character with it, so no password or registration dialogs.
 static void SendLauncherCharacterKey()
 {
@@ -226,7 +226,7 @@ void InitGame(RPCParameters* rpcParams)
 	pPlayerPool->GetLocalPlayer()->HandleClassSelection();
 
 	
-	// Razx: the MIC button is drawn by the Android HUD (RazxHud); the old ImGui button stays hidden
+	// BrevoMobile: the MIC button is drawn by the Android HUD (BrevoMobileHud); the old ImGui button stays hidden
 	if (pUI) {
 		pUI->voicebutton()->setVisible(false);
 	}
@@ -397,14 +397,14 @@ void ClientMessage(RPCParameters *rpcParams)
 		bsData.Read(szMsg, dwStrLen);
 		szMsg[dwStrLen] = '\0';
 		Log::addParameter("szMsg", szMsg);
-		// Razx Mobile RP action pop-up: "~em~pop|title|button1|action1|button2|action2" or "~em~hide"
+		// BrevoMobile RP action pop-up: "~em~pop|title|button1|action1|button2|action2" or "~em~hide"
 		if (strncmp(szMsg, "~em~", 4) == 0)
 		{
 			if (pJavaWrapper)
 			{
-				// Razx Mobile RP spawn selection
+				// BrevoMobile RP spawn selection
 				if (strncmp(szMsg + 4, "spawn|", 6) == 0) { pJavaWrapper->ShowSpawnSelect(szMsg + 10); return; }
-				if (strncmp(szMsg + 4, "ui|", 3) == 0) { pJavaWrapper->RazxUi(szMsg + 7); return; }   // Razx HUD data
+				if (strncmp(szMsg + 4, "ui|", 3) == 0) { pJavaWrapper->BrevoMobileUi(szMsg + 7); return; }   // BrevoMobile HUD data
 				if (strncmp(szMsg + 4, "spawnok", 7) == 0) { pJavaWrapper->HideSpawnSelect(); return; }
 				if (strncmp(szMsg + 4, "spawnerr|", 9) == 0) { pJavaWrapper->SpawnSelectError(szMsg + 13); return; }
 

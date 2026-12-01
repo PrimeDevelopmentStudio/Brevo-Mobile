@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Razx Mobile RP: create character. Live citizen ID card on the left, the form on the right. -->
+<!-- BrevoMobile RP: create character. Live citizen ID card on the left, the form on the right. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/em_cc_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/razx_panel"
+    android:background="@drawable/brevomobile_panel"
     android:orientation="horizontal"
     android:padding="18dp">
 
@@ -15,7 +15,7 @@
         android:orientation="vertical">
 
         <TextView
-            style="@style/Razx.Label"
+            style="@style/BrevoMobile.Label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Citizen ID preview" />
@@ -25,7 +25,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:background="@drawable/razx_id_card"
+            android:background="@drawable/brevomobile_id_card"
             android:elevation="6dp"
             android:orientation="vertical"
             android:paddingStart="12dp"
@@ -42,7 +42,7 @@
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_razx_logo" />
+                    android:src="@drawable/ic_brevomobile_logo" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -74,7 +74,7 @@
                 <FrameLayout
                     android:layout_width="68dp"
                     android:layout_height="90dp"
-                    android:background="@drawable/razx_photo_frame">
+                    android:background="@drawable/brevomobile_photo_frame">
 
                     <ImageView
                         android:id="@+id/em_cc_photo"
@@ -82,7 +82,7 @@
                         android:layout_height="match_parent"
                         android:contentDescription="Character photo"
                         android:padding="8dp"
-                        android:src="@drawable/razx_silhouette_m" />
+                        android:src="@drawable/brevomobile_silhouette_m" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -131,7 +131,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <com.razxmobile.launcher.util.RazxBarcodeView
+            <com.razxmobile.launcher.util.BrevoMobileBarcodeView
                 android:id="@+id/em_cc_barcode"
                 android:layout_width="match_parent"
                 android:layout_height="24dp"
@@ -190,10 +190,10 @@
 
                 <EditText
                     android:id="@+id/em_cc_name"
-                    style="@style/Razx.Field"
+                    style="@style/BrevoMobile.Field"
                     android:layout_width="0dp"
                     android:layout_weight="1"
-                    android:background="@drawable/razx_field"
+                    android:background="@drawable/brevomobile_field"
                     android:hint="Name"
                     android:imeOptions="actionNext"
                     android:inputType="textPersonName|textCapWords"
@@ -202,11 +202,11 @@
 
                 <EditText
                     android:id="@+id/em_cc_surname"
-                    style="@style/Razx.Field"
+                    style="@style/BrevoMobile.Field"
                     android:layout_width="0dp"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    android:background="@drawable/razx_field"
+                    android:background="@drawable/brevomobile_field"
                     android:hint="Surname"
                     android:imeOptions="actionDone"
                     android:inputType="textPersonName|textCapWords"
@@ -218,15 +218,15 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:layout_marginStart="8dp"
-                    android:background="@drawable/razx_icon_btn"
+                    android:background="@drawable/brevomobile_icon_btn"
                     android:contentDescription="Random name"
                     android:padding="12dp"
                     android:scaleType="fitCenter"
-                    android:src="@drawable/razx_ic_dice" />
+                    android:src="@drawable/brevomobile_ic_dice" />
             </LinearLayout>
 
             <TextView
-                style="@style/Razx.Label"
+                style="@style/BrevoMobile.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -243,9 +243,9 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="@drawable/razx_toggle"
+                    android:background="@drawable/brevomobile_toggle"
                     android:clickable="true"
-                    android:drawableStart="@drawable/razx_ic_male"
+                    android:drawableStart="@drawable/brevomobile_ic_male"
                     android:drawablePadding="8dp"
                     android:focusable="true"
                     android:fontFamily="@font/montserrat_bold"
@@ -262,9 +262,9 @@
                     android:layout_height="match_parent"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    android:background="@drawable/razx_toggle"
+                    android:background="@drawable/brevomobile_toggle"
                     android:clickable="true"
-                    android:drawableStart="@drawable/razx_ic_female"
+                    android:drawableStart="@drawable/brevomobile_ic_female"
                     android:drawablePadding="8dp"
                     android:focusable="true"
                     android:fontFamily="@font/montserrat_bold"
@@ -284,7 +284,7 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/Razx.Label"
+                    style="@style/BrevoMobile.Label"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -319,7 +319,7 @@
                 android:thumbTint="#FFFF7A3D" />
 
             <TextView
-                style="@style/Razx.Label"
+                style="@style/BrevoMobile.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
@@ -374,7 +374,7 @@
                 android:id="@+id/em_cc_error"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:drawableStart="@drawable/razx_ic_x"
+                android:drawableStart="@drawable/brevomobile_ic_x"
                 android:drawablePadding="8dp"
                 android:drawableTint="#FFFF4D6D"
                 android:fontFamily="@font/roboto_medium"
@@ -394,7 +394,7 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="@drawable/razx_chip"
+                    android:background="@drawable/brevomobile_chip"
                     android:fontFamily="@font/montserrat_black"
                     android:stateListAnimator="@null"
                     android:text="CANCEL"

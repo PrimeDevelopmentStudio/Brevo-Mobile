@@ -20,29 +20,37 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.tasks.Task;
 import com.razxmobile.Settings;
 import com.razxmobile.game.R;
 import com.razxmobile.launcher.auth.AuthManager;
 import com.razxmobile.launcher.data.CharacterStore;
 import com.razxmobile.launcher.net.ApiClient;
 import com.razxmobile.launcher.util.LauncherUi;
-import com.razxmobile.launcher.util.RazxDialog;
-import com.razxmobile.launcher.util.RazxFx;
+import com.razxmobile.launcher.util.BrevoMobileDialog;
+import com.razxmobile.launcher.util.BrevoMobileFx;
 
 /**
- * Razx Mobile RP - e-mail Sign Up / Log In.
+ * BrevoMobile RP - e-mail Sign Up / Log In.
  * Sliding tabs, live e-mail check, password strength meter, "passwords match" check,
  * remember me, forgot password, loading state and a shake on errors.
  */
 public class AuthActivity extends AppCompatActivity {
 
-    private static final String UI_PREFS = "razx_auth_ui";
+    private static final String UI_PREFS = "brevomobile_auth_ui";
     private static final int[] STRENGTH_COLORS = {0xFFFF4D6D, 0xFFFF4D6D, 0xFFFF7A3D, 0xFFFFC94D, 0xFF2EE59D};
     private static final String[] STRENGTH_TEXT = {"Too short", "Weak", "Okay", "Strong", "Very strong"};
 
     private boolean signUpMode = true;
     private boolean passwordVisible = false;
     private boolean busy = false;
+    private static final int RC_GOOGLE_SIGN_IN = 9001;
+    private GoogleSignInClient googleSignIn;
 
     private TextView tabSignUp, tabLogin, error, switchText, title, subtitle, strengthLabel;
     private EditText email, password, confirm;
@@ -108,6 +116,19 @@ public class AuthActivity extends AppCompatActivity {
         tabLogin.setOnClickListener(v -> setMode(false, true));
         switchText.setOnClickListener(v -> setMode(!signUpMode, true));
         submit.setOnClickListener(v -> submit());
+
+        GoogleSignInOptions options = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestEmail()
+                .build();
+        googleSignIn = GoogleSignIn.getClient(this, options);
+
+        Button google = findViewById(R.id.em_auth_google);
+        Button guest = findViewById(R.id.em_auth_guest);
+        google.setOnClickListener(v -> startActivityForResult(googleSignIn.getSignInIntent(), RC_GOOGLE_SIGN_IN));
+        guest.setOnClickListener(v -> {
+            AuthManager.setGuestSession(this);
+            proceedAsGuest();
+        });
 
         eye.setOnClickListener(v -> {
             passwordVisible = !passwordVisible;
@@ -262,12 +283,54 @@ public class AuthActivity extends AppCompatActivity {
         String c = confirm.getText().toString();
         if (!signUpMode || c.isEmpty()) { match.setVisibility(View.INVISIBLE); return; }
         boolean same = c.equals(password.getText().toString());
-        match.setImageResource(same ? R.drawable.razx_ic_check : R.drawable.razx_ic_x);
+        match.setImageResource(same ? R.drawable.brevomobile_ic_check : R.drawable.brevomobile_ic_x);
         match.setImageTintList(ColorStateList.valueOf(same ? 0xFF2EE59D : 0xFFFF4D6D));
         fadeTo(match, true);
     }
 
     // ------------------------------------------------------------------ submit
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != RC_GOOGLE_SIGN_IN) return;
+        try {
+            Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
+            GoogleSignInAccount account = task.getResult(ApiException.class);
+            if (account == null || account.getEmail() == null) {
+                fail("Google account could not be used", null);
+                return;
+            }
+            AuthManager.setRemoteSession(this, account.getEmail(), "google:" + account.getId());
+            proceedAsGoogle(account.getDisplayName(), account.getEmail());
+        } catch (ApiException ex) {
+            fail("Google sign-in failed (" + ex.getStatusCode() + ")", null);
+        }
+    }
+
+    private void proceedAsGuest() {
+        hideKeyboard();
+        submit.setEnabled(false);
+        submit.setText("Continue as guest");
+        LauncherUi.toast(this, "Continuing as guest");
+        submit.postDelayed(this::openMain, 350);
+    }
+
+    private void proceedAsGoogle(String name, String email) {
+        hideKeyboard();
+        submit.setEnabled(false);
+        submit.setText(name == null || name.isEmpty() ? "Signed in with Google" : "Welcome, " + name);
+        LauncherUi.toast(this, "Signed in with Google: " + email);
+        submit.postDelayed(this::openMain, 450);
+    }
+
+    private void openMain() {
+        Intent i = new Intent(this, MainActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(i);
+        overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+        finish();
+    }
 
     private void submit() {
         if (busy) return;
@@ -318,7 +381,7 @@ public class AuthActivity extends AppCompatActivity {
     private void fail(String msg, View field) {
         showError(msg);
         if (field != null) field.setActivated(true);
-        RazxFx.shake(panel);
+        BrevoMobileFx.shake(panel);
     }
 
     /** Server sent the account's characters together with the login: cache them locally. */
@@ -345,20 +408,14 @@ public class AuthActivity extends AppCompatActivity {
 
         submit.setEnabled(false);
         submit.setText(signUpMode ? "Account created" : "Welcome back");
-        submit.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.razx_ic_check, 0, 0, 0);
+        submit.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.brevomobile_ic_check, 0, 0, 0);
         LauncherUi.toast(this, signUpMode ? "Account created. Welcome to Brevo Mobile!" : "Welcome back!");
-        submit.postDelayed(() -> {
-            Intent i = new Intent(this, MainActivity.class);
-            i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(i);
-            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
-            finish();
-        }, 450);
+        submit.postDelayed(this::openMain, 450);
     }
 
     private void forgotPassword() {
         String mail = email.getText().toString().trim();
-        RazxDialog.create(this, "Forgot your password?",
+        BrevoMobileDialog.create(this, "Forgot your password?",
                 "The Brevo Mobile team can reset it for you. Write to support from the e-mail of your account"
                         + (mail.isEmpty() ? "." : " (" + mail + ").")
                         + " You can also ask an admin on Discord.")

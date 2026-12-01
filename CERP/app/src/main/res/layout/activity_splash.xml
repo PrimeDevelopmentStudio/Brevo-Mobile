@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Razx Mobile RP splash: animated night city, logo in the middle, crimson loading line at the bottom -->
+<!-- BrevoMobile RP splash: animated night city, logo in the middle, crimson loading line at the bottom -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FF07070C">
 
-    <com.razxmobile.launcher.util.RazxBackgroundView
+    <com.razxmobile.launcher.util.BrevoMobileBackgroundView
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
@@ -19,12 +19,12 @@
         android:src="@drawable/brevo_logo_full"
         android:tag="fx_logo" />
 
-    <com.razxmobile.launcher.util.RazxMusicButton
+    <com.razxmobile.launcher.util.BrevoMobileMusicButton
         android:layout_width="46dp"
         android:layout_height="46dp"
         android:layout_gravity="top|start"
         android:layout_margin="20dp"
-        android:background="@drawable/razx_icon_btn"
+        android:background="@drawable/brevomobile_icon_btn"
         android:padding="11dp" />
 
     <LinearLayout
@@ -40,7 +40,7 @@
             android:layout_marginStart="28dp"
             android:layout_marginEnd="28dp"
             android:layout_marginBottom="8dp"
-            android:drawableStart="@drawable/razx_ic_check"
+            android:drawableStart="@drawable/brevomobile_ic_check"
             android:drawablePadding="8dp"
             android:drawableTint="#FFFF7A3D"
             android:fontFamily="@font/roboto_regular"

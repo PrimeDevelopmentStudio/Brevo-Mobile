@@ -134,7 +134,7 @@ public class LoaderActivity extends AppCompatActivity {
         String name = k.substring(k.lastIndexOf('/') + 1);
         return name.endsWith(".log")
                 || name.equals("logcat.txt") || name.equals("log.txt") || name.equals("crash.txt")
-                || name.equals("java_crash.txt") || name.equals("razx_debug_log.txt");
+                || name.equals("java_crash.txt") || name.equals("brevomobile_debug_log.txt");
     }
 
     /** Old crash logs shipped inside the old game cache (from a different 2020 client) - deleted so they are not mistaken for ours. */
@@ -495,7 +495,7 @@ public class LoaderActivity extends AppCompatActivity {
         return -1;
     }
 
-    // Razx Mobile RP: whole cache from one zip (Settings.CACHE_ZIP_URL)
+    // BrevoMobile RP: whole cache from one zip (Settings.CACHE_ZIP_URL)
     private com.razxmobile.launcher.network.ZipCacheInstaller zipInstaller = null;
 
     private void installFromZip() {

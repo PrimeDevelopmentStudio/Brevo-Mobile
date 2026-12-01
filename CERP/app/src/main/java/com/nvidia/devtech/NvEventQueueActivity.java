@@ -27,7 +27,9 @@ import android.util.TypedValue;
 import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.ContentValues;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -36,12 +38,17 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.Build;
+import android.os.Environment;
 import android.os.Bundle;
 import android.os.Handler;
+import android.provider.MediaStore;
+import android.net.Uri;
+import android.media.MediaScannerConnection;
 import android.util.Log;
 import android.view.Display;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
+import android.view.PixelCopy;
 import android.view.SurfaceHolder;
 import android.view.SurfaceHolder.Callback;
 import android.view.SurfaceView;
@@ -49,6 +56,7 @@ import android.view.View;
 import android.view.ViewParent;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -56,9 +64,15 @@ import com.joom.paranoid.Obfuscate;
 import com.razxmobile.game.R;
 
 import java.io.FileInputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
 import javax.microedition.khronos.egl.EGL10;
 import javax.microedition.khronos.egl.EGLConfig;
@@ -138,6 +152,9 @@ public abstract class NvEventQueueActivity extends AppCompatActivity implements 
 
     private Hud mHud = null;
     private Speedometer mSpeedometer = null;
+    private static final int SCREENSHOT_PERMISSION_REQUEST = 2401;
+    private Bitmap pendingScreenshot;
+    private boolean screenshotInProgress;
 
     //private HeightProvider mHeightProvider = null;
 
@@ -217,12 +234,12 @@ public abstract class NvEventQueueActivity extends AppCompatActivity implements 
         });
     }
 
-    // Razx Mobile RP: spawn selection ("~em~spawn|house|faction|seconds|Name_Surname")
+    // BrevoMobile RP: spawn selection ("~em~spawn|house|faction|seconds|Name_Surname")
     public void showSpawnSelect(byte[] data) {
         final String d = Hud.decodeNameSafe(data);
         runOnUiThread(() -> {
             try {
-                com.razxmobile.game.ui.spawn.RazxSpawnSelect.show(this, d, cmd -> {
+                com.razxmobile.game.ui.spawn.BrevoMobileSpawnSelect.show(this, d, cmd -> {
                     try { sendCommand(cmd.getBytes("windows-1251")); } catch (Exception ignored) { }
                 });
             } catch (Exception e) { Log.e("HUD", "showSpawnSelect", e); }
@@ -231,24 +248,24 @@ public abstract class NvEventQueueActivity extends AppCompatActivity implements 
 
     public void hideSpawnSelect() {
         runOnUiThread(() -> {
-            try { com.razxmobile.game.ui.spawn.RazxSpawnSelect.hide(); } catch (Exception e) { Log.e("HUD", "hideSpawnSelect", e); }
+            try { com.razxmobile.game.ui.spawn.BrevoMobileSpawnSelect.hide(); } catch (Exception e) { Log.e("HUD", "hideSpawnSelect", e); }
         });
     }
 
     public void spawnSelectError(byte[] msg) {
         final String m = Hud.decodeNameSafe(msg);
         runOnUiThread(() -> {
-            try { com.razxmobile.game.ui.spawn.RazxSpawnSelect.error(m); } catch (Exception e) { Log.e("HUD", "spawnSelectError", e); }
+            try { com.razxmobile.game.ui.spawn.BrevoMobileSpawnSelect.error(m); } catch (Exception e) { Log.e("HUD", "spawnSelectError", e); }
         });
     }
 
-    // Razx HUD: "~em~ui|..." lines (online count, notification cards, job card, open menu)
-    public void razxUi(byte[] data) {
+    // BrevoMobile HUD: "~em~ui|..." lines (online count, notification cards, job card, open menu)
+    public void brevomobileUi(byte[] data) {
         final String d = Hud.decodeNameSafe(data);
         runOnUiThread(() -> {
             try {
                 if (mHud != null) mHud.onUiLine(d);
-            } catch (Exception e) { Log.e("HUD", "razxUi", e); }
+            } catch (Exception e) { Log.e("HUD", "brevomobileUi", e); }
         });
     }
 
@@ -266,6 +283,120 @@ public abstract class NvEventQueueActivity extends AppCompatActivity implements 
                 if (mSpeedometer != null) mSpeedometer.UpdateSpeedInfo(speed, fuel, hp, mileage, engine, light, belt, lock);
             } catch (Exception e) { Log.e("HUD", "updateSpeedInfo", e); }
         });
+    }
+
+    public void captureScreenshot() {
+        if (screenshotInProgress) return;
+        View decor = getWindow().getDecorView();
+        int width = decor.getWidth();
+        int height = decor.getHeight();
+        if (width <= 0 || height <= 0) {
+            Toast.makeText(this, "Screenshot unavailable right now", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        screenshotInProgress = true;
+        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        PixelCopy.request(getWindow(), bitmap, result -> {
+            if (result != PixelCopy.SUCCESS) {
+                bitmap.recycle();
+                screenshotInProgress = false;
+                Log.e("Screenshot", "PixelCopy failed: " + result);
+                Toast.makeText(this, "Could not capture the game screen", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            saveScreenshot(bitmap);
+        }, handler != null ? handler : new Handler(getMainLooper()));
+    }
+
+    private void saveScreenshot(Bitmap bitmap) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
+                && checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                != PackageManager.PERMISSION_GRANTED) {
+            pendingScreenshot = bitmap;
+            requestPermissions(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE},
+                    SCREENSHOT_PERMISSION_REQUEST);
+            return;
+        }
+        writeScreenshot(bitmap);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != SCREENSHOT_PERMISSION_REQUEST) return;
+
+        Bitmap bitmap = pendingScreenshot;
+        pendingScreenshot = null;
+        if (bitmap == null) return;
+        if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            writeScreenshot(bitmap);
+        } else {
+            bitmap.recycle();
+            screenshotInProgress = false;
+            Toast.makeText(this, "Storage permission is needed to save screenshots", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void writeScreenshot(Bitmap bitmap) {
+        new Thread(() -> {
+            String filename = "BrevoMobile_" + new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US)
+                    .format(new Date()) + ".png";
+            Uri insertedUri = null;
+            File legacyFile = null;
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentValues values = new ContentValues();
+                    values.put(MediaStore.Images.Media.DISPLAY_NAME, filename);
+                    values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                    values.put(MediaStore.Images.Media.RELATIVE_PATH,
+                            Environment.DIRECTORY_PICTURES + "/BrevoMobile");
+                    values.put(MediaStore.Images.Media.IS_PENDING, 1);
+                    insertedUri = getContentResolver().insert(
+                            MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), values);
+                    if (insertedUri == null) throw new IOException("Unable to create screenshot entry");
+                    try (OutputStream output = getContentResolver().openOutputStream(insertedUri)) {
+                        if (output == null || !bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)) {
+                            throw new IOException("Unable to write screenshot");
+                        }
+                    }
+                    ContentValues published = new ContentValues();
+                    published.put(MediaStore.Images.Media.IS_PENDING, 0);
+                    if (getContentResolver().update(insertedUri, published, null, null) == 0) {
+                        throw new IOException("Unable to publish screenshot");
+                    }
+                } else {
+                    File directory = new File(Environment.getExternalStoragePublicDirectory(
+                            Environment.DIRECTORY_PICTURES), "BrevoMobile");
+                    if (!directory.isDirectory() && !directory.mkdirs()) {
+                        throw new IOException("Unable to create screenshot folder");
+                    }
+                    legacyFile = new File(directory, filename);
+                    try (FileOutputStream output = new FileOutputStream(legacyFile)) {
+                        if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)) {
+                            throw new IOException("Unable to write screenshot");
+                        }
+                    }
+                    MediaScannerConnection.scanFile(this, new String[]{legacyFile.getAbsolutePath()},
+                            new String[]{"image/png"}, null);
+                }
+                runOnUiThread(() -> Toast.makeText(this, "Screenshot saved to Pictures/BrevoMobile",
+                        Toast.LENGTH_SHORT).show());
+            } catch (Exception e) {
+                Log.e("Screenshot", "Could not save screenshot", e);
+                if (insertedUri != null) {
+                    try { getContentResolver().delete(insertedUri, null, null); }
+                    catch (Exception deleteError) { Log.e("Screenshot", "Could not remove incomplete screenshot", deleteError); }
+                }
+                if (legacyFile != null && legacyFile.exists() && !legacyFile.delete()) {
+                    Log.e("Screenshot", "Could not remove incomplete screenshot file");
+                }
+                runOnUiThread(() -> Toast.makeText(this, "Could not save screenshot", Toast.LENGTH_SHORT).show());
+            } finally {
+                bitmap.recycle();
+                runOnUiThread(() -> screenshotInProgress = false);
+            }
+        }, "BrevoScreenshot").start();
     }
 
     public void showSpeed() { runOnUiThread(() -> { if (mSpeedometer != null) mSpeedometer.ShowSpeed(); }); }

@@ -42,7 +42,7 @@ public class Utils {
     public static final String[] ESSENTIAL_FILES = { "TEXT/AMERICAN.GXT", "SAMP/settings.ini" };
 
     /**
-     * If TEXT/AMERICAN.GXT is missing, puts a minimal placeholder (app assets/razx/AMERICAN.GXT) there so the
+     * If TEXT/AMERICAN.GXT is missing, puts a minimal placeholder (app assets/brevomobile/AMERICAN.GXT) there so the
      * game does not crash in CText::Load. Game texts that come from that file stay empty until the real file is added.
      * @return true if the placeholder was installed now
      */
@@ -53,7 +53,7 @@ public class Utils {
         try {
             File dir = target.getParentFile();
             if (dir != null && !dir.exists() && !dir.mkdirs()) return false;
-            try (java.io.InputStream in = ctx.getAssets().open("razx/AMERICAN.GXT");
+            try (java.io.InputStream in = ctx.getAssets().open("brevomobile/AMERICAN.GXT");
                  java.io.OutputStream out = new java.io.FileOutputStream(target)) {
                 byte[] buf = new byte[4096];
                 int n;
@@ -93,7 +93,7 @@ public class Utils {
         return cur;
     }
 
-    /** One-time move of the old game folder (/Brilliant) to /RazxMobile. Same storage, so it is instant. */
+    /** Moves an existing legacy game folder to the current BrevoMobile location. */
     public static void migrateOldGameFolder() {
         try {
             File oldDir = new File(android.os.Environment.getExternalStorageDirectory(), "RazxMobile");

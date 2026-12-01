@@ -11,12 +11,12 @@ import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
 
 import com.razxmobile.game.R;
-import com.razxmobile.game.ui.razx.RazxHud;
-import com.razxmobile.game.ui.razx.RazxSpeedTape;
-import com.razxmobile.game.ui.razx.RazxUi;
+import com.razxmobile.game.ui.brevomobile.BrevoMobileHud;
+import com.razxmobile.game.ui.brevomobile.BrevoMobileSpeedTape;
+import com.razxmobile.game.ui.brevomobile.BrevoMobileUi;
 
 /**
- * Razx car panel (speed tape). Same API as the old speedometer, so the native side
+ * BrevoMobile car panel (speed tape). Same API as the old speedometer, so the native side
  * does not change: UpdateSpeedInfo / ShowSpeed / HideSpeed.
  */
 public class Speedometer {
@@ -24,7 +24,7 @@ public class Speedometer {
     private final Activity activity;
     private static Speedometer instance;
     private final Handler handler = new Handler();
-    private RazxSpeedTape tape;
+    private BrevoMobileSpeedTape tape;
     private boolean mKeyboardVisible = false;
 
     public Speedometer(Activity activity) {
@@ -36,10 +36,10 @@ public class Speedometer {
 
         ViewGroup parent = activity.findViewById(R.id.ui_layout);
         if (parent != null) {
-            RazxUi.init(activity);
-            tape = new RazxSpeedTape(activity);
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(RazxUi.u(300), RazxUi.u(52), Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-            lp.bottomMargin = RazxUi.u(6);
+            BrevoMobileUi.init(activity);
+            tape = new BrevoMobileSpeedTape(activity);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(BrevoMobileUi.u(300), BrevoMobileUi.u(52), Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+            lp.bottomMargin = BrevoMobileUi.u(6);
             parent.addView(tape, lp);
             tape.setVisibility(View.GONE);
         }
@@ -89,12 +89,12 @@ public class Speedometer {
             tape.setAlpha(0f);
             tape.animate().alpha(1f).setDuration(200).start();
         }
-        if (RazxHud.current != null) RazxHud.current.setInCar(true);
+        if (BrevoMobileHud.current != null) BrevoMobileHud.current.setInCar(true);
     }
 
     public void HideSpeed() {
         if (tape != null) tape.setVisibility(View.GONE);
-        if (RazxHud.current != null) RazxHud.current.setInCar(false);
+        if (BrevoMobileHud.current != null) BrevoMobileHud.current.setInCar(false);
     }
 
     public boolean isVisible() {

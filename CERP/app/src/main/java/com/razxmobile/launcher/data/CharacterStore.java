@@ -9,7 +9,7 @@ import com.razxmobile.launcher.auth.AuthManager;
 public final class CharacterStore {
 
     public static final int SLOTS = 3;
-    private static final String PREFS = "razx_characters";
+    private static final String PREFS = "brevomobile_characters";
 
     private CharacterStore() {}
 

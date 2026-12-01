@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Razx Mobile RP server list: full-width rows -->
+<!-- BrevoMobile RP server list: full-width rows -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FF07070C">
 
-    <com.razxmobile.launcher.util.RazxBackgroundView
+    <com.razxmobile.launcher.util.BrevoMobileBackgroundView
         android:id="@+id/em_server_bg"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
@@ -13,7 +13,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/razx_scrim_dim" />
+        android:background="@drawable/brevomobile_scrim_dim" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -67,14 +67,14 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- Razx Mobile RP: rulebook -->
+            <!-- BrevoMobile RP: rulebook -->
             <Button
                 android:id="@+id/em_server_rules"
                 android:layout_width="wrap_content"
                 android:layout_height="46dp"
                 android:layout_marginEnd="10dp"
-                android:background="@drawable/razx_icon_btn"
-                android:drawableStart="@drawable/razx_ic_book"
+                android:background="@drawable/brevomobile_icon_btn"
+                android:drawableStart="@drawable/brevomobile_ic_book"
                 android:drawablePadding="8dp"
                 android:fontFamily="@font/montserrat_black"
                 android:paddingStart="14dp"
@@ -85,7 +85,7 @@
                 android:textSize="15sp"
                 android:textStyle="bold|italic" />
 
-            <!-- Razx Mobile RP: player reports -->
+            <!-- BrevoMobile RP: player reports -->
             <FrameLayout
                 android:layout_width="wrap_content"
                 android:layout_height="52dp"
@@ -97,8 +97,8 @@
                     android:id="@+id/em_server_reports"
                     android:layout_width="wrap_content"
                     android:layout_height="46dp"
-                    android:background="@drawable/razx_btn_report"
-                    android:drawableStart="@drawable/razx_ic_flag"
+                    android:background="@drawable/brevomobile_btn_report"
+                    android:drawableStart="@drawable/brevomobile_ic_flag"
                     android:drawablePadding="8dp"
                     android:elevation="6dp"
                     android:fontFamily="@font/montserrat_black"
@@ -117,7 +117,7 @@
                     android:layout_gravity="top|end"
                     android:layout_marginTop="-6dp"
                     android:layout_marginEnd="-6dp"
-                    android:background="@drawable/razx_badge"
+                    android:background="@drawable/brevomobile_badge"
                     android:elevation="8dp"
                     android:fontFamily="@font/montserrat_black"
                     android:gravity="center"
@@ -129,7 +129,7 @@
         </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
-            android:layoutAnimation="@anim/razx_list_in"
+            android:layoutAnimation="@anim/brevomobile_list_in"
             android:id="@+id/em_server_list"
             android:layout_width="match_parent"
             android:layout_height="0dp"
